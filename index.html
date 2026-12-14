@@ -1893,6 +1893,64 @@
             .rz-touch .kr-pad { bottom: 58px; }
         }
 
+        .qd-lobby { max-width: 640px; margin: 0 auto; padding: 4px 2px 10px; }
+        .qd-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 22px 16px 20px; text-align: center; background: radial-gradient(120% 110% at 50% 0%, #6b4226 0%, #3b2216 55%, #1b0f0a 100%); box-shadow: 0 18px 40px rgba(60,30,10,.35), inset 0 0 0 1px rgba(255,220,170,.25); }
+        .qd-board-art { position: relative; width: 168px; height: 168px; margin: 0 auto 10px; transform: perspective(420px) rotateX(48deg) rotateZ(-8deg); transform-style: preserve-3d; animation: qdTilt 6s ease-in-out infinite; }
+        @keyframes qdTilt { 0%,100% { transform: perspective(420px) rotateX(48deg) rotateZ(-8deg); } 50% { transform: perspective(420px) rotateX(44deg) rotateZ(8deg); } }
+        .qd-grid { position: absolute; inset: 0; border-radius: 10px; background: #2a160c; box-shadow: 0 14px 24px rgba(0,0,0,.45), inset 0 0 0 4px #5a3420; background-image: linear-gradient(#e7c896, #e7c896), linear-gradient(90deg, #2a160c 2px, transparent 2px), linear-gradient(#2a160c 2px, transparent 2px); background-size: 0 0, 18.6px 18.6px, 18.6px 18.6px; background-position: 0 0, 4px 4px, 4px 4px; }
+        .qd-grid::after { content: ''; position: absolute; inset: 4px; background: repeating-linear-gradient(90deg, transparent 0 16px, #2a160c 16px 18.6px), repeating-linear-gradient(0deg, #e7c896 0 16px, #2a160c 16px 18.6px); mix-blend-mode: multiply; border-radius: 4px; }
+        .qd-w { position: absolute; left: calc(4px + var(--x) * 18.6px - 1px); top: calc(4px + var(--y) * 18.6px - 1px); background: linear-gradient(#fff3d9, #d9b98a); border-radius: 2px; box-shadow: 0 3px 4px rgba(0,0,0,.4); animation: qdDrop 3.2s ease-in-out infinite; }
+        .qd-w.h { width: 35px; height: 4px; } .qd-w.v { width: 4px; height: 35px; }
+        .qd-w:nth-of-type(2) { animation-delay: .4s; } .qd-w:nth-of-type(3) { animation-delay: .8s; } .qd-w:nth-of-type(4) { animation-delay: 1.2s; }
+        @keyframes qdDrop { 0%,12% { transform: translateY(-14px); opacity: 0; } 22% { transform: translateY(0); opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+        .qd-pw { position: absolute; width: 13px; height: 13px; border-radius: 50%; left: calc(4px + var(--x) * 18.6px + 1.5px); top: calc(4px + var(--y) * 18.6px + 1.5px); background: radial-gradient(circle at 35% 30%, #fff, var(--c) 55%); box-shadow: 0 4px 6px rgba(0,0,0,.45); animation: qdHop 1.8s ease-in-out infinite; }
+        .qd-pw.b { animation-delay: .9s; }
+        @keyframes qdHop { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-8px); } 50% { transform: translateY(18.6px); } 70% { transform: translateY(18.6px); } }
+        .qd-pw.b { animation-name: qdHop2; } @keyframes qdHop2 { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-8px); } 50%,70% { transform: translateY(-18.6px); } }
+        .qd-kicker { position: relative; margin: 6px 0 0; font: italic 800 11px Georgia, serif; letter-spacing: .35em; color: #f3d9b1; }
+        .qd-title { position: relative; margin: 0 0 4px; font-size: 34px; font-weight: 900; color: #fff3d9; text-shadow: 0 3px 0 #5a3420, 0 8px 18px rgba(0,0,0,.4); }
+        .qd-sub { position: relative; margin: 0; font-size: 12.5px; font-weight: 700; color: rgba(255,240,220,.9); }
+        .qd-logo { display: inline-flex; gap: 4px; margin-bottom: 8px; } .qd-logo i { width: 10px; height: 32px; border-radius: 3px; background: linear-gradient(#fff3d9, #c9a06a); box-shadow: 0 3px 6px rgba(0,0,0,.25); animation: qdBar 1.4s ease-in-out infinite; } .qd-logo i:nth-child(2) { animation-delay: .2s; background: linear-gradient(#ffd6e6, #ff6b9d); } .qd-logo i:nth-child(3) { animation-delay: .4s; }
+        @keyframes qdBar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .qd-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
+        .qd-rules div { border-radius: 16px; padding: 11px 10px; background: linear-gradient(180deg, rgba(231,200,150,.18), rgba(90,52,32,.06)); border: 1px solid rgba(160,110,60,.35); display: flex; flex-direction: column; gap: 2px; }
+        .qd-rules span { font-size: 20px; } .qd-rules b { font-size: 13px; font-weight: 900; color: var(--ink); } .qd-rules em { font-style: normal; font-size: 11px; line-height: 1.45; color: var(--ink-soft); font-weight: 600; }
+        .qd-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .qd-btn-main { border: none; padding: 12px 26px; border-radius: 99px; font-size: 14px; font-weight: 900; color: #3b2216; background: linear-gradient(180deg, #ffe7bf, #e2b878); box-shadow: 0 6px 0 #8a5a2b, 0 12px 24px rgba(140,90,40,.35); }
+        .qd-btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #8a5a2b; }
+        .qd-note { font-size: 11px; color: var(--ink-soft); font-weight: 600; margin: 0; }
+        .qd-game { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .qd-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: min(100%, 1180px); }
+        .qd-card { position: relative; display: flex; align-items: center; gap: 9px; min-width: 150px; padding: 8px 12px 10px; border-radius: 16px; background: var(--card, #fff); border: 1.5px solid rgba(0,0,0,.08); box-shadow: 0 4px 14px rgba(0,0,0,.06); transition: transform .25s, box-shadow .25s; overflow: hidden; }
+        .qd-card.act { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 10px 22px rgba(0,0,0,.12); }
+        .qd-card.out { opacity: .45; } .qd-card.me b { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+        .qd-pawn-ic { width: 22px; height: 30px; flex: none; background: radial-gradient(circle at 50% 22%, var(--c) 0 26%, transparent 27%), radial-gradient(ellipse at 50% 100%, var(--c) 0 48%, transparent 49%); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+        .qd-card.act .qd-pawn-ic { animation: qdBar 1s ease-in-out infinite; }
+        .qd-cinfo b { display: block; font-size: 12.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+        .qd-cinfo small { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+        .qd-wl { display: flex; gap: 2px; margin: 3px 0 2px; } .qd-wl i { width: 5px; height: 12px; border-radius: 1.5px; background: rgba(0,0,0,.1); } .qd-wl i.on { background: linear-gradient(#fff1d6, #c9a06a); box-shadow: inset 0 0 0 1px rgba(120,70,30,.35); }
+        .qd-tbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0,0,0,.06); } .qd-tbar span { display: block; height: 100%; width: 100%; background: var(--c); transition: width .2s linear; }
+        .qd-wrap { position: relative; width: min(100%, 1180px, calc((100vh - 300px) * 16 / 9)); min-width: 300px; border-radius: 18px; overflow: hidden; background: #1b1230; box-shadow: 0 0 0 1px rgba(201,160,106,.5), 0 20px 50px rgba(40,20,10,.4); touch-action: none; }
+        #restzone-modal.rz-full .qd-wrap { width: min(100%, calc((100dvh - 230px) * 16 / 9)); }
+        .qd-wrap canvas { display: block; width: 100%; touch-action: none; }
+        .qd-banner { position: absolute; left: 50%; top: 18%; transform: translate(-50%, -50%) scale(.6); opacity: 0; pointer-events: none; font: italic 900 clamp(24px, 5vw, 48px) Pretendard, sans-serif; color: #fff; text-shadow: 0 0 18px var(--c), 0 4px 0 rgba(0,0,0,.35); -webkit-text-stroke: 1px rgba(0,0,0,.25); white-space: nowrap; }
+        .qd-banner.show { animation: qdBan 1.4s cubic-bezier(.2,1.4,.4,1) forwards; }
+        @keyframes qdBan { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 30% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
+        .qd-toast { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 10px); opacity: 0; pointer-events: none; background: rgba(20,10,20,.8); color: #fff; font-size: 12.5px; font-weight: 800; padding: 7px 14px; border-radius: 99px; transition: opacity .2s, transform .2s; white-space: nowrap; }
+        .qd-toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .qd-nogl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+        .qd-status { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); min-height: 18px; text-align: center; }
+        .qd-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+        .qd-tb { border: 1px solid rgba(160,110,60,.4); background: linear-gradient(180deg, #fffaf0, #f3e4cb); color: #5a3420; font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 12px; box-shadow: 0 2px 0 rgba(120,70,30,.25); }
+        .qd-tb.on { background: linear-gradient(180deg, #e2b878, #c58b4f); color: #fff; border-color: #a06a34; }
+        .qd-tb:active { transform: translateY(2px); box-shadow: none; }
+        .qd-mode { display: none; } .rz-touch .qd-mode { display: inline-block; }
+        .qd-help { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; text-align: center; margin: 0; line-height: 1.8; } .rz-touch .qd-help { display: none; }
+        .qd-end { border-radius: 18px; background: radial-gradient(120% 100% at 50% 0%, rgba(107,66,38,.96), rgba(27,15,10,.97)); }
+        .qd-end .rz-end-title { color: #fff3d9; } .qd-end .rz-end-detail { color: rgba(255,240,220,.92); line-height: 1.9; }
+        .dark .qd-card, [data-theme="dark"] .qd-card { --card: #1f1b2b; }
+        @media (max-width: 560px) { .qd-rules { grid-template-columns: 1fr; } .qd-title { font-size: 28px; } .qd-card { min-width: 0; flex: 1 1 40%; padding: 6px 9px 8px; } .qd-tb { padding: 7px 9px; font-size: 11.5px; } }
+
         /* ---------- 설정 화면 ---------- */
         .st-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
         .st-tabs::-webkit-scrollbar { display: none; }
@@ -3172,6 +3230,11 @@
                         <button data-c="solo" onclick="rzCat('solo')">혼자서</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="restzoneOpenGame('quoridor')" data-cat="board" class="restzone-game-card press-feel qd-card-hub">
+                            <span class="restzone-game-icon" style="background:radial-gradient(circle at 35% 30%,#ffe7bf,#c58b4f 60%,#5a3420);"><span style="font-size:21px;">🧱</span></span>
+                            <span class="restzone-game-name">쿼리도 <span style="font-size:10px;font-weight:900;color:#3b2216;background:linear-gradient(90deg,#ffe7bf,#e2b878);padding:2px 7px;border-radius:99px;vertical-align:2px;">3D 신작 ✨</span> <span style="font-size:10px;font-weight:900;color:#1b1530;background:#feca57;padding:2px 7px;border-radius:99px;vertical-align:2px;">2~4명</span></span>
+                            <span class="restzone-game-desc">벽으로 길을 막고 먼저 반대편에 도착! 3D 원목 보드 · 컴퓨터 3단계 · 온라인 대결</span>
+                        </button>
                         <button onclick="restzoneOpenGame('kart')" data-cat="action" class="restzone-game-card press-feel kr-card">
                             <span class="restzone-game-icon" style="background:linear-gradient(135deg,#ff9f43,#e0407f 60%,#2a1250);"><span style="font-size:22px;">🏎️</span></span>
                             <span class="restzone-game-name">말랑 카트 그랑프리 <span style="font-size:10px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff9f43,#e0407f);padding:2px 7px;border-radius:99px;vertical-align:2px;">3D 신작 🏁</span> <span style="font-size:10px;font-weight:900;color:#1b1530;background:#feca57;padding:2px 7px;border-radius:99px;vertical-align:2px;">2~6명</span></span>
@@ -3272,6 +3335,86 @@
                             <span class="restzone-game-name">끝말잇기</span>
                             <span class="restzone-game-desc">끄투 사전 60만 단어(인명·연예인·애니 이름 포함) · 끄투 규칙(두음법칙·미션·매너) 온라인 2~4인 · 컴퓨터 상대 가능 · 승률 순위</span>
                         </button>
+                    </div>
+                </div>
+
+                <div id="restzone-panel-quoridor" class="hidden">
+                    <div id="qd-state-loggedout" class="hidden cnr-center">
+                        <div class="qd-logo sm"><i></i><i></i><i></i></div>
+                        <p class="cnr-msg">쿼리도는 로그인 후 이용할 수 있어요</p>
+                        <button onclick="closeRestZoneModal(); showLandingLogin();" class="press-feel accent-btn px-5 py-2.5 rounded-full text-sm">로그인하고 플레이하기</button>
+                    </div>
+                    <div id="qd-state-lobby" class="hidden">
+                        <div class="qd-lobby">
+                            <div class="qd-hero">
+                                <div class="qd-board-art">
+                                    <div class="qd-grid"></div>
+                                    <span class="qd-w h" style="--x:2;--y:3"></span><span class="qd-w v" style="--x:5;--y:2"></span><span class="qd-w h" style="--x:4;--y:5"></span><span class="qd-w v" style="--x:1;--y:5"></span>
+                                    <span class="qd-pw" style="--x:4;--y:7;--c:#ff6b9d"></span><span class="qd-pw b" style="--x:4;--y:1;--c:#4cc9f0"></span>
+                                </div>
+                                <p class="qd-kicker">QUORIDOR · 3D</p>
+                                <h3 class="qd-title">쿼리도</h3>
+                                <p class="qd-sub">벽을 세워 상대의 길을 막고, 누구보다 먼저 반대편에 도착하세요</p>
+                            </div>
+                            <div class="qd-rules">
+                                <div><span>🚶</span><b>한 칸 이동</b><em>내 차례엔 말을 한 칸 옮기거나 벽을 하나 세워요. 붙어 있으면 뛰어넘기!</em></div>
+                                <div><span>🧱</span><b>벽 세우기</b><em>벽은 두 칸 길이. 2인 10개 · 3인 7개 · 4인 5개. 단, 길을 완전히 막을 순 없어요</em></div>
+                                <div><span>🏁</span><b>먼저 도착</b><em>맞은편 끝줄에 먼저 닿으면 승리. 2~4명, 컴퓨터와도 대결</em></div>
+                            </div>
+                            <div class="qd-actions">
+                                <button onclick="mpCreate('qd')" class="press-feel qd-btn-main"><i class="fa-solid fa-chess-board mr-1.5"></i>대국실 만들기 (최대 4명)</button>
+                                <div class="cnr-join-row">
+                                    <input id="qd-join-code-input" maxlength="5" placeholder="방 코드 입력" class="cnr-join-input">
+                                    <button onclick="mpJoin('qd')" class="press-feel ghost-btn px-4 py-2.5 rounded-full text-sm">참가하기</button>
+                                </div>
+                                <p id="qd-lobby-error" class="cnr-lobby-error hidden"></p>
+                                <p class="qd-note">혼자라면 방을 만들고 컴퓨터(쉬움·보통·어려움)와 바로 둘 수 있어요</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="qd-state-waiting" class="hidden cnr-center">
+                        <div class="qd-logo sm"><i></i><i></i><i></i></div>
+                        <p class="cnr-msg">상대를 기다리는 중... <b id="qd-player-count">1 / 4</b></p>
+                        <div class="cnr-room-code-box">
+                            <span>방 코드</span>
+                            <b id="qd-room-code-display">-----</b>
+                            <button onclick="mpCopyCode('qd')" class="press-feel cnr-copy-btn" title="복사"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <ul id="qd-player-list" class="mp-slots"></ul>
+                        <div id="qd-opts" class="mq-opts"></div>
+                        <button id="qd-start-btn" onclick="mpStart('qd')" class="press-feel accent-btn px-6 py-2.5 rounded-full text-sm mb-3" disabled>2명 이상 모이면 시작할 수 있어요</button>
+                        <p id="qd-guest-wait" class="rz-wait-sub hidden" style="margin-top:0;">방장이 시작하길 기다리고 있어요…</p>
+                        <button onclick="mpLeave('qd')" class="press-feel cnr-cancel-btn">나가기</button>
+                    </div>
+                    <div id="qd-state-game" class="hidden">
+                        <div class="qd-game">
+                            <div id="qd-cards" class="qd-cards"></div>
+                            <div id="qd-wrap" class="qd-wrap">
+                                <canvas id="qd-canvas" onpointerdown="qdPointerDown(event)" onpointermove="qx && (qx.lastEv = event, qdPointerMove(event))" onpointerup="qdPointerUp(event)" onpointerleave="qx && qx.Q && (qx.Q.ghostWall.visible = qx.preview ? true : false, qx.Q.ghostPawn.visible = false)" onwheel="qdWheel(event)" oncontextmenu="event.preventDefault(); qdFlip(); qx.lastEv && qdHover(qx.lastEv);"></canvas>
+                                <div id="qd-banner" class="qd-banner"></div>
+                                <div id="qd-toast" class="qd-toast"></div>
+                                <div id="qd-nogl" class="qd-nogl hidden">이 기기에서는 3D 그래픽(WebGL)을 쓸 수 없어요 😢</div>
+                                <div id="qd-disc" class="mq-disc hidden">방장과 연결이 불안정해요…</div>
+                                <button id="qd-mute" class="jb-mute" onclick="qdToggleMute()">🔊</button>
+                                <div id="qd-end" class="rz-end qd-end hidden">
+                                    <p class="jb-end-crest">🏁</p>
+                                    <p id="qd-end-title" class="rz-end-title"></p>
+                                    <p id="qd-end-detail" class="rz-end-detail"></p>
+                                    <div class="rz-end-actions"><button onclick="mpLeave('qd', true)" class="press-feel ghost-btn px-5 py-2.5 rounded-full text-sm">나가기</button></div>
+                                    <button onclick="document.getElementById('qd-end').classList.add('hidden')" class="rz-end-peek">보드 다시 보기</button>
+                                </div>
+                            </div>
+                            <p id="qd-status" class="qd-status"></p>
+                            <div class="qd-tools">
+                                <button class="qd-mode qd-tb on" data-m="move" onclick="qdSetMode('move')">🚶 이동</button>
+                                <button class="qd-mode qd-tb" data-m="wall" onclick="qdSetMode('wall')">🧱 벽</button>
+                                <button id="qd-flip" class="qd-tb" onclick="qdFlip()">↻ 벽 방향</button>
+                                <button id="qd-path" class="qd-tb" onclick="qdTogglePath()">🧭 경로 보기</button>
+                                <button id="qd-top" class="qd-tb" onclick="qdToggleTop()">👁 위에서 보기</button>
+                            </div>
+                            <p class="qd-help">칸 클릭 = 이동 · 칸 사이 홈 클릭 = 벽 (방향은 마우스 위치로, <span class="rz-kbd">R</span>/우클릭으로 반전) · 드래그 = 회전 · 휠 = 확대 · <span class="rz-kbd">P</span> 경로 · <span class="rz-kbd">T</span> 위에서 보기</p>
+                            <button onclick="mpLeave('qd')" class="press-feel cnr-cancel-btn">나가기</button>
+                        </div>
                     </div>
                 </div>
 
@@ -6181,9 +6324,9 @@
         // 방장이 규칙 검증과 진행을 맡고, 각자의 손패는 본인에게만 따로 보낸다.
         // =====================================================================
         const MP_MAX = 4;
-        const MP_PANEL = { rm: 'rummikub', un: 'uno', kk: 'kkutu', cm: 'catch', gp: 'gartic', hg: 'halli', wb: 'water', mq: 'masq', jb: 'jelly', kr: 'kart' };
-        const MP_CHANNEL = { rm: 'rummikub', un: 'uno', kk: 'kkutu', cm: 'catch', gp: 'gartic', hg: 'halli', wb: 'wbomb', mq: 'masq', jb: 'jelly', kr: 'kart' };
-        const mpRooms = { rm: null, un: null, kk: null, cm: null, gp: null, hg: null, wb: null, mq: null, jb: null, kr: null };
+        const MP_PANEL = { rm: 'rummikub', un: 'uno', kk: 'kkutu', cm: 'catch', gp: 'gartic', hg: 'halli', wb: 'water', mq: 'masq', jb: 'jelly', kr: 'kart', qd: 'quoridor' };
+        const MP_CHANNEL = { rm: 'rummikub', un: 'uno', kk: 'kkutu', cm: 'catch', gp: 'gartic', hg: 'halli', wb: 'wbomb', mq: 'masq', jb: 'jelly', kr: 'kart', qd: 'quoridor' };
+        const mpRooms = { rm: null, un: null, kk: null, cm: null, gp: null, hg: null, wb: null, mq: null, jb: null, kr: null, qd: null };
         function mpMax(g) { return g === 'cm' ? 8 : g === 'gp' ? 12 : g === 'hg' || g === 'mq' || g === 'jb' || g === 'kr' ? 6 : MP_MAX; }
         // 컴퓨터 참가자까지 합친 인원 (끝말잇기는 혼자서도 컴퓨터와 할 수 있다)
         function mpTotal(r) { return r.players.length + ((r.opts && r.opts.bots) || 0); }
@@ -7583,7 +7726,7 @@
         // 쉼터 허브 — 모달 열기/닫기, 게임 전환
         // 로그인 전(랜딩 화면)·로그인 후(앱 홈 화면) 어디서든 동일한 모달을 그대로 연다.
         // =====================================================================
-        const RESTZONE_TITLES = { kart: '말랑 카트 그랑프리', jelly: '말랑 대난투', masq: '가면무도회', water: '물풍선 대작전', bball: '스트리트 농구 1:1', halli: '할리갈리', gartic: '갈틱폰', catch: '그림 맞히기 파티', hole: '블랙홀 시티', slash: '과일 베기', merge: '행성 합치기', surv: '네온 서바이버', ball: '왁스볼', chase: '경찰과 도둑', chess: '체스', go: '바둑', omok: '오목', battleship: '배틀쉽', vball: '배구', rummikub: '루미큐브', uno: '우노', kkutu: '끝말잇기' };
+        const RESTZONE_TITLES = { quoridor: '쿼리도', kart: '말랑 카트 그랑프리', jelly: '말랑 대난투', masq: '가면무도회', water: '물풍선 대작전', bball: '스트리트 농구 1:1', halli: '할리갈리', gartic: '갈틱폰', catch: '그림 맞히기 파티', hole: '블랙홀 시티', slash: '과일 베기', merge: '행성 합치기', surv: '네온 서바이버', ball: '왁스볼', chase: '경찰과 도둑', chess: '체스', go: '바둑', omok: '오목', battleship: '배틀쉽', vball: '배구', rummikub: '루미큐브', uno: '우노', kkutu: '끝말잇기' };
 
         function rzFsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
         function rzFullSync() {
@@ -7666,6 +7809,7 @@
             if (typeof teardownMasq === 'function') teardownMasq();
             if (typeof teardownJelly === 'function') teardownJelly();
             if (typeof teardownKart === 'function') teardownKart();
+            if (typeof teardownQuoridor === 'function') teardownQuoridor();
         }
         function restzoneShowHub() {
             if (!rzConfirmLeaveLive()) return;
@@ -7694,6 +7838,7 @@
             if (typeof teardownMasq === 'function') teardownMasq();
             if (typeof teardownJelly === 'function') teardownJelly();
             if (typeof teardownKart === 'function') teardownKart();
+            if (typeof teardownQuoridor === 'function') teardownQuoridor();
         }
         function restzoneOpenGame(name) {
             document.querySelectorAll('#restzone-body > [id^="restzone-panel-"]').forEach(p => p.classList.add('hidden'));
@@ -7702,7 +7847,8 @@
             document.getElementById('restzone-back-btn').classList.remove('hidden');
             document.getElementById('restzone-modal-title').innerText = RESTZONE_TITLES[name] || '쉼터';
 
-            if (name === 'kart') ensureKartInit();
+            if (name === 'quoridor') ensureQuoridorInit();
+            else if (name === 'kart') ensureKartInit();
             else if (name === 'jelly') ensureJellyInit();
             else if (name === 'masq') ensureMasqInit();
             else if (name === 'water') ensureWaterInit();
@@ -8792,6 +8938,7 @@
             else if (mpRooms.mq && mpRooms.mq.phase === 'game') return confirm('진행 중인 가면무도회에서 나갈까요?');
             else if (mpRooms.jb && mpRooms.jb.phase === 'game') return confirm('진행 중인 말랑 대난투에서 나갈까요?');
             else if (mpRooms.kr && mpRooms.kr.phase === 'game') return confirm('진행 중인 카트 그랑프리에서 나갈까요?');
+            else if (mpRooms.qd && mpRooms.qd.phase === 'game') return confirm('진행 중인 쿼리도에서 나갈까요?');
             else if (typeof bbk !== 'undefined' && bbk && bbk.phase === 'game') return confirm('진행 중인 농구 경기에서 나갈까요?');
             else if (mpRooms.kk && mpRooms.kk.phase === 'game') { const m = kkLeaveMsg(); return m ? confirm(m) : confirm('진행 중인 끝말잇기에서 나가면 패배로 기록돼요. 정말 나갈까요?'); }
             if (!name) return true;
@@ -15428,7 +15575,7 @@
                 if (typeof omok !== 'undefined' && omok && omok.channel) return { key: 'omok:' + omok.roomCode, ch: omok.channel, id: currentUser.id, name: omok.myName };
                 if (typeof bs !== 'undefined' && bs && bs.channel) return { key: 'bs:' + bs.roomCode, ch: bs.channel, id: currentUser.id, name: bs.myName };
                 if (typeof vb !== 'undefined' && vb && vb.channel) return { key: 'vb:' + vb.roomCode, ch: vb.channel, id: currentUser.id, name: vb.myName };
-                for (const g of ['rm', 'un', 'kk', 'cm', 'gp', 'hg', 'wb', 'mq', 'jb', 'kr']) {
+                for (const g of ['rm', 'un', 'kk', 'cm', 'gp', 'hg', 'wb', 'mq', 'jb', 'kr', 'qd']) {
                     const r = mpRooms[g];
                     if (r && r.channel) return { key: g + ':' + r.code, ch: r.channel, id: r.myId, name: r.myName, peers: r.players.filter(x => x.id !== r.myId).map(x => ({ id: x.id, name: x.name })) };
                 }
@@ -16002,7 +16149,7 @@
                 if (typeof omok !== 'undefined' && omok && omok.channel) return mk('omok', omok);
                 if (typeof bs !== 'undefined' && bs && bs.channel) return mk('bs', bs);
                 if (typeof vb !== 'undefined' && vb && vb.channel) return mk('vball', vb);
-                for (const g of ['rm', 'un', 'kk', 'cm', 'gp', 'hg', 'wb', 'mq', 'jb', 'kr']) {
+                for (const g of ['rm', 'un', 'kk', 'cm', 'gp', 'hg', 'wb', 'mq', 'jb', 'kr', 'qd']) {
                     const r = mpRooms[g];
                     if (r && r.channel) return { g: MP_CHANNEL[g], code: r.code, ph: r.phase || 'waiting' };
                 }
@@ -22660,6 +22807,439 @@
         function krCleanup(r) { if (krx) { if (krx.tick) { krx.tick.stop(); krx.tick = null; } cancelAnimationFrame(krx.raf); clearInterval(krx.resTimer); krx.T = null; krx.keys.clear(); krx.pad = {}; if (krx.Q) { krDispose(krx.Q); krx.Q = null; } } r.H = null; ['kr-res', 'kr-end'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.add('hidden'); }); krAudioStop(); }
         MP_HOOKS.kr = { onMsg: krOnMsg, hostStart: krHostStart, hostAction: () => {}, hostLeave: krHostLeave, cleanup: krCleanup, onWaitingRender: krWaitingRender, canStart: (r) => r.players.length + Math.min(+((r.opts || { bots: 3 }).bots) || 0, 6 - r.players.length) >= 2, leaveMsg: () => '진행 중인 카트 그랑프리에서 나갈까요?' };
 
+        const QD_N = 9;
+        const QD_WALLS = { 2: 10, 3: 7, 4: 5 };
+        const QD_SIDES = [{ r: 8, c: 4, goal: (r, c) => r === 0 }, { r: 0, c: 4, goal: (r, c) => r === 8 }, { r: 4, c: 0, goal: (r, c) => c === 8 }, { r: 4, c: 8, goal: (r, c) => c === 0 }];
+        function qdNew(n) {
+            const w = QD_WALLS[n] || 10;
+            return { n, pawns: [...Array(n).keys()].map(i => ({ r: QD_SIDES[i].r, c: QD_SIDES[i].c })), left: new Array(n).fill(w), out: new Array(n).fill(false), walls: [], wh: new Uint8Array(64), wv: new Uint8Array(64), turn: 0, winner: -1, moves: 0 };
+        }
+        function qdClone(s) { return { n: s.n, pawns: s.pawns.map(p => ({ r: p.r, c: p.c })), left: s.left.slice(), out: s.out.slice(), walls: s.walls.slice(), wh: s.wh.slice(), wv: s.wv.slice(), turn: s.turn, winner: s.winner, moves: s.moves }; }
+        function qdBlocked(s, r, c, dr, dc) {
+            if (dr === 1) { if (r >= 8) return true; return (c < 8 && s.wh[r * 8 + c]) || (c > 0 && s.wh[r * 8 + c - 1]); }
+            if (dr === -1) { if (r <= 0) return true; return (c < 8 && s.wh[(r - 1) * 8 + c]) || (c > 0 && s.wh[(r - 1) * 8 + c - 1]); }
+            if (dc === 1) { if (c >= 8) return true; return (r < 8 && s.wv[r * 8 + c]) || (r > 0 && s.wv[(r - 1) * 8 + c]); }
+            if (c <= 0) return true; return (r < 8 && s.wv[r * 8 + c - 1]) || (r > 0 && s.wv[(r - 1) * 8 + c - 1]);
+        }
+        const QD_D = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        function qdDist(s, i) {
+            const p = s.pawns[i], g = QD_SIDES[i].goal, dist = new Int16Array(81).fill(-1), q = [p.r * 9 + p.c]; dist[q[0]] = 0;
+            for (let h = 0; h < q.length; h++) { const v = q[h], r = (v / 9) | 0, c = v % 9; if (g(r, c)) return dist[v]; for (const [dr, dc] of QD_D) { const nr = r + dr, nc = c + dc; if (nr < 0 || nr > 8 || nc < 0 || nc > 8) continue; const u = nr * 9 + nc; if (dist[u] >= 0 || qdBlocked(s, r, c, dr, dc)) continue; dist[u] = dist[v] + 1; q.push(u); } }
+            return 999;
+        }
+        function qdPath(s, i) {
+            const p = s.pawns[i], g = QD_SIDES[i].goal, prev = new Int16Array(81).fill(-2), q = [p.r * 9 + p.c]; prev[q[0]] = -1;
+            for (let h = 0; h < q.length; h++) { const v = q[h], r = (v / 9) | 0, c = v % 9; if (g(r, c)) { const out = []; let x = v; while (x >= 0) { out.push([(x / 9) | 0, x % 9]); x = prev[x]; } return out.reverse(); } for (const [dr, dc] of QD_D) { const nr = r + dr, nc = c + dc; if (nr < 0 || nr > 8 || nc < 0 || nc > 8) continue; const u = nr * 9 + nc; if (prev[u] !== -2 || qdBlocked(s, r, c, dr, dc)) continue; prev[u] = v; q.push(u); } }
+            return [];
+        }
+        function qdOcc(s, r, c) { return s.pawns.some((p, j) => !s.out[j] && p.r === r && p.c === c); }
+        function qdMoves(s, i) {
+            const p = s.pawns[i], out = [], seen = new Set();
+            const add = (r, c) => { const k = r * 9 + c; if (!seen.has(k)) { seen.add(k); out.push([r, c]); } };
+            for (const [dr, dc] of QD_D) {
+                if (qdBlocked(s, p.r, p.c, dr, dc)) continue;
+                const nr = p.r + dr, nc = p.c + dc;
+                if (!qdOcc(s, nr, nc)) { add(nr, nc); continue; }
+                const jr = nr + dr, jc = nc + dc;
+                if (!qdBlocked(s, nr, nc, dr, dc) && !qdOcc(s, jr, jc)) { add(jr, jc); continue; }
+                for (const [er, ec] of (dr ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]])) { if (qdBlocked(s, nr, nc, er, ec)) continue; const sr = nr + er, sc = nc + ec; if (!qdOcc(s, sr, sc)) add(sr, sc); }
+            }
+            return out;
+        }
+        function qdWallFits(s, r, c, o) {
+            if (r < 0 || r > 7 || c < 0 || c > 7) return false;
+            const k = r * 8 + c;
+            if (s.wh[k] || s.wv[k]) return false;
+            if (o === 'h') { if ((c > 0 && s.wh[k - 1]) || (c < 7 && s.wh[k + 1])) return false; }
+            else { if ((r > 0 && s.wv[k - 8]) || (r < 7 && s.wv[k + 8])) return false; }
+            return true;
+        }
+        function qdSetWall(s, r, c, o, on) { (o === 'h' ? s.wh : s.wv)[r * 8 + c] = on ? 1 : 0; }
+        function qdWallOk(s, i, r, c, o) {
+            if (s.left[i] <= 0 || !qdWallFits(s, r, c, o)) return false;
+            qdSetWall(s, r, c, o, true);
+            let ok = true; for (let j = 0; j < s.n; j++) if (!s.out[j] && qdDist(s, j) >= 999) { ok = false; break; }
+            qdSetWall(s, r, c, o, false);
+            return ok;
+        }
+        function qdNextTurn(s) { for (let k = 1; k <= s.n; k++) { const t = (s.turn + k) % s.n; if (!s.out[t]) { s.turn = t; return; } } }
+        function qdApply(s, i, a) {
+            if (s.winner >= 0 || s.turn !== i || s.out[i]) return false;
+            if (a.k === 'm') {
+                if (!qdMoves(s, i).some(([r, c]) => r === a.r && c === a.c)) return false;
+                s.pawns[i] = { r: a.r, c: a.c };
+                if (QD_SIDES[i].goal(a.r, a.c)) s.winner = i;
+            } else if (a.k === 'w') {
+                if (!qdWallOk(s, i, a.r, a.c, a.o)) return false;
+                qdSetWall(s, a.r, a.c, a.o, true); s.left[i]--; s.walls.push([a.r, a.c, a.o, i]);
+            } else return false;
+            s.moves++;
+            if (s.winner < 0) qdNextTurn(s);
+            return true;
+        }
+        function qdRemove(s, i) { if (s.out[i]) return; s.out[i] = true; const alive = s.pawns.map((p, j) => j).filter(j => !s.out[j]); if (alive.length === 1 && s.winner < 0) s.winner = alive[0]; else if (s.turn === i) qdNextTurn(s); }
+        function qdEval(s, me) {
+            if (s.winner === me) return 10000; if (s.winner >= 0) return -10000;
+            const md = qdDist(s, me); let od = 999, wallAdv = 0;
+            for (let j = 0; j < s.n; j++) { if (j === me || s.out[j]) continue; const d = qdDist(s, j); if (d < od) od = d; wallAdv += s.left[me] - s.left[j]; }
+            return (od - md) * 10 + wallAdv * 0.3 - md * 0.4;
+        }
+        function qdCandWalls(s, me) {
+            const set = new Map();
+            for (let j = 0; j < s.n; j++) {
+                if (j === me || s.out[j]) continue;
+                const path = qdPath(s, j).slice(0, 6);
+                for (const [r, c] of path) for (let dr = -1; dr <= 0; dr++) for (let dc = -1; dc <= 0; dc++) { const wr = r + dr, wc = c + dc; if (wr < 0 || wr > 7 || wc < 0 || wc > 7) continue; set.set(wr * 8 + wc + 'h', [wr, wc, 'h']); set.set(wr * 8 + wc + 'v', [wr, wc, 'v']); }
+            }
+            return [...set.values()];
+        }
+        function qdAI(s, me, level) {
+            const moves = qdMoves(s, me).map(([r, c]) => ({ k: 'm', r, c }));
+            const walls = s.left[me] > 0 ? qdCandWalls(s, me).filter(([r, c, o]) => qdWallOk(s, me, r, c, o)).map(([r, c, o]) => ({ k: 'w', r, c, o })) : [];
+            let acts = moves.concat(walls);
+            if (level === 0) { if (Math.random() < 0.25 && walls.length) return walls[Math.floor(Math.random() * walls.length)]; const best = moves.map(m => { const t = qdClone(s); qdApply(t, me, m); return [qdDist(t, me), m]; }).sort((a, b) => a[0] - b[0]); return (Math.random() < 0.75 ? best[0] : best[Math.floor(Math.random() * best.length)])[1]; }
+            const myD = qdDist(s, me);
+            let bestV = -1e9, bestA = moves[0];
+            for (const a of acts) {
+                const t = qdClone(s); if (!qdApply(t, me, a)) continue;
+                let v = qdEval(t, me);
+                if (level >= 2 && t.winner < 0) {
+                    const o = t.turn, om = qdMoves(t, o).map(([r, c]) => ({ k: 'm', r, c }));
+                    const ow = t.left[o] > 0 ? qdCandWalls(t, o).filter(([r, c, oo]) => qdWallFits(t, r, c, oo)).slice(0, 24).map(([r, c, oo]) => ({ k: 'w', r, c, o: oo })) : [];
+                    let worst = 1e9;
+                    for (const b of om.concat(ow)) { const u = qdClone(t); if (!qdApply(u, o, b)) continue; const e = qdEval(u, me); if (e < worst) worst = e; }
+                    if (worst < 1e9) v = v * 0.35 + worst * 0.65;
+                }
+                if (a.k === 'w') { v -= 0.5; const oNow = Math.min(...s.pawns.map((p, j) => j === me || s.out[j] ? 999 : qdDist(s, j))); if (oNow <= myD) v += 2.5; if (oNow <= 3) v += 3; }
+                v += Math.random() * (level >= 2 ? 0.3 : 1.5);
+                if (v > bestV) { bestV = v; bestA = a; }
+            }
+            return bestA;
+        }
+
+        const QD_P = 1.12, QD_TOP = 0.16;
+        const QD_COL = [0xff6b9d, 0x4cc9f0, 0xffd23f, 0x5ee08a], QD_CSS = ['#ff6b9d', '#4cc9f0', '#ffd23f', '#5ee08a'];
+        const qdX = (c) => (c - 4) * QD_P, qdZ = (r) => (r - 4) * QD_P;
+        function qdCanvasTex(w, h, f, rep) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; f(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+        function qdWoodTex(base, dark, w, h, rings) {
+            return qdCanvasTex(w, h, (g) => {
+                g.fillStyle = base; g.fillRect(0, 0, w, h);
+                for (let i = 0; i < rings; i++) { const y = Math.random() * h, a = 0.05 + Math.random() * 0.12, amp = 2 + Math.random() * 6, f = 0.004 + Math.random() * 0.01, ph = Math.random() * 6; g.strokeStyle = dark.replace('A', a); g.lineWidth = 0.6 + Math.random() * 2.2; g.beginPath(); for (let x = 0; x <= w; x += 6) g.lineTo(x, y + Math.sin(x * f + ph) * amp + Math.sin(x * f * 3.1 + ph) * amp * 0.3); g.stroke(); }
+                for (let i = 0; i < w * h / 60; i++) { g.fillStyle = 'rgba(0,0,0,' + Math.random() * 0.05 + ')'; g.fillRect(Math.random() * w, Math.random() * h, 1, 1 + Math.random() * 3); }
+            });
+        }
+        function qdPawnGeo() {
+            const pts = [[0, 0], [0.36, 0], [0.37, 0.05], [0.33, 0.1], [0.24, 0.14], [0.17, 0.24], [0.13, 0.42], [0.12, 0.52], [0.2, 0.56], [0.2, 0.6], [0.12, 0.62]].map(([x, y]) => new THREE.Vector2(x, y));
+            const body = new THREE.LatheGeometry(pts, 40); return body;
+        }
+        function qdBuild(Q, n) {
+            const S = Q.scene = new THREE.Scene();
+            S.background = qdCanvasTex(8, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#1b1230'); gr.addColorStop(0.55, '#3a2342'); gr.addColorStop(1, '#5a3a3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+            S.fog = new THREE.Fog(0x2a1a33, 22, 48);
+            S.add(new THREE.HemisphereLight(0xfff1e0, 0x3a2a40, 0.62));
+            const key = new THREE.DirectionalLight(0xffe8cc, 0.9); key.position.set(6, 14, 8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); const sc = key.shadow.camera; sc.left = -9; sc.right = 9; sc.top = 9; sc.bottom = -9; sc.near = 2; sc.far = 40; key.shadow.bias = -0.0006; key.shadow.radius = 3; S.add(key);
+            const rim = new THREE.PointLight(0x9fb7ff, 0.55, 40); rim.position.set(-9, 6, -8); S.add(rim);
+            const warm = new THREE.PointLight(0xffb36b, 0.5, 30); warm.position.set(8, 5, -6); S.add(warm);
+            const felt = qdCanvasTex(256, 256, (g, w, h) => { g.fillStyle = '#2e4a3c'; g.fillRect(0, 0, w, h); for (let i = 0; i < 6000; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.06)'; g.fillRect(Math.random() * w, Math.random() * h, 1, 1); } }, true); felt.repeat.set(10, 10);
+            const table = new THREE.Mesh(new THREE.CircleGeometry(26, 64), new THREE.MeshStandardMaterial({ map: felt, roughness: 0.95 })); table.rotation.x = -Math.PI / 2; table.position.y = -0.52; table.receiveShadow = true; S.add(table);
+            const vign = new THREE.Mesh(new THREE.RingGeometry(14, 30, 64), new THREE.MeshBasicMaterial({ color: 0x120a18, transparent: true, opacity: 0.55, depthWrite: false })); vign.rotation.x = -Math.PI / 2; vign.position.y = -0.5; S.add(vign);
+            const B = 9 * QD_P + 0.9, shape = new THREE.Shape(), rr = 0.45, hb = B / 2;
+            shape.moveTo(-hb + rr, -hb); shape.lineTo(hb - rr, -hb); shape.quadraticCurveTo(hb, -hb, hb, -hb + rr); shape.lineTo(hb, hb - rr); shape.quadraticCurveTo(hb, hb, hb - rr, hb); shape.lineTo(-hb + rr, hb); shape.quadraticCurveTo(-hb, hb, -hb, hb - rr); shape.lineTo(-hb, -hb + rr); shape.quadraticCurveTo(-hb, -hb, -hb + rr, -hb);
+            const walnut = qdWoodTex('#5a3420', 'rgba(25,10,4,A)', 1024, 1024, 220); walnut.repeat.set(0.09, 0.09); walnut.wrapS = walnut.wrapT = THREE.RepeatWrapping;
+            const baseGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.48, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 10 });
+            const base = new THREE.Mesh(baseGeo, new THREE.MeshStandardMaterial({ map: walnut, roughness: 0.55, metalness: 0.05 })); base.rotation.x = -Math.PI / 2; base.position.y = -0.48; base.castShadow = true; base.receiveShadow = true; S.add(base);
+            const groove = new THREE.Mesh(new THREE.PlaneGeometry(9 * QD_P + 0.1, 9 * QD_P + 0.1), new THREE.MeshStandardMaterial({ color: 0x2a160c, roughness: 0.9 })); groove.rotation.x = -Math.PI / 2; groove.position.y = 0.065; groove.receiveShadow = true; S.add(groove);
+            const maple = qdWoodTex('#d9bf98', 'rgba(110,65,30,A)', 256, 256, 46);
+            const tileGeo = new THREE.BoxGeometry(1, 0.16, 1), tileMat = new THREE.MeshStandardMaterial({ map: maple, roughness: 0.42, metalness: 0.02 });
+            const tiles = new THREE.InstancedMesh(tileGeo, tileMat, 81), dm = new THREE.Object3D(), tc = new THREE.Color();
+            for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { dm.position.set(qdX(c), 0.08, qdZ(r)); dm.rotation.set(0, ((r * 7 + c * 3) % 4) * Math.PI / 2, 0); dm.updateMatrix(); const i = r * 9 + c; tiles.setMatrixAt(i, dm.matrix); const k = 0.78 + ((r * 13 + c * 7) % 5) * 0.025; tiles.setColorAt(i, tc.setRGB(k, k * 0.98, k * 0.95)); }
+            tiles.receiveShadow = true; tiles.castShadow = true; S.add(tiles);
+            const goalEdges = [[0, -1], [0, 1], [1, 1], [1, -1]];
+            for (let i = 0; i < n; i++) {
+                const glow = new THREE.Mesh(new THREE.BoxGeometry(9 * QD_P, 0.05, 0.16), new THREE.MeshBasicMaterial({ color: QD_COL[i], transparent: true, opacity: 0.85 }));
+                const off = 4.5 * QD_P + 0.2; if (i === 0) glow.position.set(0, 0.02, -off); else if (i === 1) glow.position.set(0, 0.02, off); else { glow.rotation.y = Math.PI / 2; glow.position.set(i === 2 ? off : -off, 0.02, 0); }
+                S.add(glow); Q.goals.push(glow);
+            }
+            Q.wallGeo = new THREE.BoxGeometry(2 * QD_P - 0.14, 0.62, 0.11);
+            Q.wallMats = QD_COL.map(c => { const m = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(0xf3e3c8).lerp(new THREE.Color(c), 0.28), roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.3, map: qdWoodTex('#f0dcb6', 'rgba(140,90,40,A)', 256, 64, 20) }); return m; });
+            Q.pawnGeo = qdPawnGeo(); Q.headGeo = new THREE.SphereGeometry(0.2, 32, 24);
+            Q.pawns = []; Q.trays = [];
+            for (let i = 0; i < n; i++) {
+                const g = new THREE.Group(), mat = new THREE.MeshPhysicalMaterial({ color: QD_COL[i], roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, sheen: 0 });
+                const b = new THREE.Mesh(Q.pawnGeo, mat); b.castShadow = true; g.add(b);
+                const h = new THREE.Mesh(Q.headGeo, mat); h.position.y = 0.78; h.castShadow = true; g.add(h);
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.035, 10, 48), new THREE.MeshBasicMaterial({ color: QD_COL[i], transparent: true, opacity: 0.9 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.02; g.add(ring);
+                const eyeM = new THREE.MeshBasicMaterial({ color: 0x2b1b2e }), eyeW = new THREE.MeshBasicMaterial({ color: 0xffffff });
+                [-0.075, 0.075].forEach(x => { const w = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), eyeW); w.position.set(x, 0.8, 0.165); w.scale.set(1, 1.2, 0.5); g.add(w); const p = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), eyeM); p.position.set(x, 0.8, 0.19); g.add(p); });
+                g.userData = { ring, mat, face: 0 };
+                S.add(g); Q.pawns.push(g);
+                const tray = new THREE.Group(); S.add(tray); Q.trays.push(tray);
+            }
+            const mk = new THREE.Group(); S.add(mk); Q.markers = mk;
+            Q.markGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.03, 32);
+            Q.ghostWall = new THREE.Mesh(Q.wallGeo, new THREE.MeshBasicMaterial({ color: 0x5ee08a, transparent: true, opacity: 0.78, depthWrite: false })); Q.ghostWall.visible = false; S.add(Q.ghostWall);
+            Q.ghostPawn = new THREE.Group(); const gp = new THREE.Mesh(Q.pawnGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, depthWrite: false })); Q.ghostPawn.add(gp); const gh = new THREE.Mesh(Q.headGeo, gp.material); gh.position.y = 0.78; Q.ghostPawn.add(gh); Q.ghostPawn.visible = false; S.add(Q.ghostPawn);
+            Q.pathG = new THREE.Group(); S.add(Q.pathG);
+            Q.dotGeo = new THREE.SphereGeometry(0.07, 10, 8);
+            Q.walls = []; Q.parts = [];
+            Q.partGeo = new THREE.PlaneGeometry(0.12, 0.12);
+            Q.dustTex = qdCanvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,240,220,.9)'); gr.addColorStop(1, 'rgba(255,240,220,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+        }
+        function qdTrayPos(i, k, total) {
+            const off = 4.5 * QD_P + 0.26, sp = 0.3, s0 = -(total - 1) * sp / 2 + k * sp;
+            if (i === 0) return { x: s0, z: off, ry: 0 }; if (i === 1) return { x: -s0, z: -off, ry: 0 };
+            if (i === 2) return { x: -off, z: s0, ry: Math.PI / 2 }; return { x: off, z: -s0, ry: Math.PI / 2 };
+        }
+        function qdSyncTrays(Q, st, init) {
+            for (let i = 0; i < st.n; i++) {
+                const tray = Q.trays[i], want = st.out[i] ? 0 : st.left[i], total = QD_WALLS[st.n];
+                while (tray.children.length > want) tray.remove(tray.children[tray.children.length - 1]);
+                while (tray.children.length < want) { const m = new THREE.Mesh(Q.wallGeo, Q.wallMats[i]); m.castShadow = true; m.scale.set(0.5, 1, 1); tray.add(m); }
+                tray.children.forEach((m, k) => { const p = qdTrayPos(i, k, total); m.position.set(p.x, 0.06 + 0.155, p.z); m.rotation.set(0, p.ry + Math.PI / 2, 0); m.scale.set(0.42, 0.5, 1); });
+            }
+        }
+        function qdWallPose(r, c, o) { return { x: (c - 3.5) * QD_P, z: (r - 3.5) * QD_P, ry: o === 'h' ? 0 : Math.PI / 2 }; }
+        function qdAddWall(Q, w, from, anim) {
+            const [r, c, o, i] = w, p = qdWallPose(r, c, o), m = new THREE.Mesh(Q.wallGeo, Q.wallMats[i]); m.castShadow = true; m.receiveShadow = true;
+            m.rotation.y = p.ry; m.position.set(p.x, 0.31 + 0.07, p.z); Q.scene.add(m); Q.walls.push(m);
+            if (anim && from) { m.userData.anim = { t: 0, dur: 0.7, from: from.clone(), to: m.position.clone(), ry0: p.ry + 1.4, ry1: p.ry }; m.position.copy(from); }
+            else if (anim) { m.userData.anim = { t: 0, dur: 0.45, from: new THREE.Vector3(p.x, 2.6, p.z), to: m.position.clone(), ry0: p.ry, ry1: p.ry }; m.position.y = 2.6; }
+            return m;
+        }
+        function qdDust(Q, x, z, col, n) { for (let k = 0; k < (n || 18); k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: Q.dustTex, color: col || 0xfff0dd, transparent: true, depthWrite: false, opacity: 0.8 })); sp.position.set(x + (Math.random() - 0.5) * 1.6, 0.25, z + (Math.random() - 0.5) * 0.4); const s = 0.25 + Math.random() * 0.3; sp.scale.set(s, s, 1); sp.userData = { v: new THREE.Vector3((Math.random() - 0.5) * 1.6, 0.6 + Math.random() * 0.9, (Math.random() - 0.5) * 1.6), life: 0.7 + Math.random() * 0.4, max: 1.1, grow: 1.6 }; Q.scene.add(sp); Q.parts.push(sp); } }
+        function qdConfetti(Q, x, z) { const cols = [0xff6b9d, 0x4cc9f0, 0xffd23f, 0x5ee08a, 0xffffff, 0xb388ff]; for (let k = 0; k < 160; k++) { const m = new THREE.Mesh(Q.partGeo, new THREE.MeshBasicMaterial({ color: cols[k % cols.length], side: THREE.DoubleSide })); m.position.set(x, 1, z); const a = Math.random() * 6.283, sp = 1.5 + Math.random() * 4; m.userData = { v: new THREE.Vector3(Math.cos(a) * sp, 4 + Math.random() * 6, Math.sin(a) * sp), life: 2.6 + Math.random(), max: 3.6, spin: new THREE.Vector3(Math.random() * 10, Math.random() * 10, 0), grav: 7, conf: true }; Q.scene.add(m); Q.parts.push(m); } }
+        function qdStepAnims(Q, dt, now) {
+            Q.walls.forEach(m => { const a = m.userData.anim; if (!a) return; a.t += dt; const k = Math.min(1, a.t / a.dur), e = 1 - Math.pow(1 - k, 3); m.position.lerpVectors(a.from, a.to, e); if (a.dur > 0.6) m.position.y = a.from.y + (a.to.y - a.from.y) * e + Math.sin(k * Math.PI) * 2.2; else { const b = k < 0.75 ? (k / 0.75) * (k / 0.75) : 1; m.position.y = a.from.y + (a.to.y - a.from.y) * b; if (k >= 0.75) m.position.y = a.to.y + Math.sin((k - 0.75) / 0.25 * Math.PI) * 0.12; } m.rotation.y = a.ry0 + (a.ry1 - a.ry0) * e; if (k >= 1) { m.position.copy(a.to); m.rotation.y = a.ry1; m.userData.anim = null; qdDust(Q, m.position.x, m.position.z); qdSfx('wall'); if (qx) qx.shake = 0.12; } });
+            Q.pawns.forEach((g, i) => {
+                const u = g.userData, a = u.hop;
+                if (a) { a.t += dt; const k = Math.min(1, a.t / a.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; g.position.x = a.x0 + (a.x1 - a.x0) * e; g.position.z = a.z0 + (a.z1 - a.z0) * e; g.position.y = QD_TOP + Math.sin(k * Math.PI) * a.h; const sq = k > 0.85 ? 1 - Math.sin((k - 0.85) / 0.15 * Math.PI) * 0.2 : 1; g.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq)); if (k >= 1) { u.hop = null; g.scale.set(1, 1, 1); qdSfx('land'); qdDust(Q, g.position.x, g.position.z, QD_COL[i], 8); } }
+                else if (u.win) { const k = (now / 380) % 1; g.position.y = QD_TOP + Math.abs(Math.sin(k * Math.PI)) * 0.9; g.rotation.y += dt * 4; }
+                else if (u.active) g.position.y = QD_TOP + Math.abs(Math.sin(now / 420)) * 0.08;
+                else g.position.y += (QD_TOP - g.position.y) * Math.min(1, dt * 10);
+                if (!u.win) { let d = u.face - g.rotation.y; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; g.rotation.y += d * Math.min(1, dt * 8); }
+                u.ring.material.opacity = u.active ? 0.55 + 0.45 * Math.sin(now / 200) : 0.18; u.ring.scale.setScalar(u.active ? 1 + 0.08 * Math.sin(now / 200) : 1);
+            });
+            for (let k = Q.parts.length - 1; k >= 0; k--) { const p = Q.parts[k], u = p.userData; u.life -= dt; p.position.addScaledVector(u.v, dt); if (u.grav) u.v.y -= u.grav * dt; else u.v.multiplyScalar(0.94); if (u.conf) { p.rotation.x += u.spin.x * dt; p.rotation.y += u.spin.y * dt; if (p.position.y < 0.2) { p.position.y = 0.2; u.v.set(0, 0, 0); u.grav = 0; } } else { const s = p.scale.x * (1 + dt * u.grow); p.scale.set(s, s, 1); p.material.opacity = Math.max(0, u.life / u.max) * 0.8; } if (u.life <= 0) { Q.scene.remove(p); if (p.material) p.material.dispose(); Q.parts.splice(k, 1); } }
+            Q.markers.children.forEach((m, k) => { const s = 1 + 0.12 * Math.sin(now / 180 + k); m.scale.set(s, 1, s); m.material.opacity = m.userData.hover ? 0.95 : 0.55 + 0.2 * Math.sin(now / 220 + k); });
+            Q.goals.forEach((g, i) => { g.material.opacity = 0.55 + 0.3 * Math.sin(now / 500 + i); });
+        }
+        function qdFace(i) { return [Math.PI, 0, Math.PI / 2, -Math.PI / 2][i]; }
+
+        let qx = null, qdA = null;
+        function qdL() { if (!qx) { qx = { mute: false, flip: false, mode: 'move', showPath: false, top: false, cam: { az: 0, pol: 0.86, dist: 14.5 }, camT: null }; try { qx.mute = localStorage.getItem('qd-mute') === '1'; } catch (e) {} } return qx; }
+        function ensureQuoridorInit() { qdL(); mpEnsureInit('qd'); qdMuteSync(); }
+        function teardownQuoridor() { mpTeardown('qd'); qdAudioStop(); }
+        function qdAC() { try { if (!rzAudioCtx) rzAudioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (rzAudioCtx.state === 'suspended') rzAudioCtx.resume(); return rzAudioCtx; } catch (e) { return null; } }
+        function qdMuteSync() { const b = document.getElementById('qd-mute'); if (b && qx) b.textContent = qx.mute ? '🔇' : '🔊'; if (qdA) qdA.master.gain.value = qx.mute ? 0 : 1; }
+        function qdToggleMute() { qdL(); qx.mute = !qx.mute; try { localStorage.setItem('qd-mute', qx.mute ? '1' : '0'); } catch (e) {} qdMuteSync(); }
+        function qdAudioStart() {
+            const ac = qdAC(); if (!ac) return; qdAudioStop();
+            const master = ac.createGain(); master.gain.value = qx.mute ? 0 : 1; master.connect(ac.destination);
+            const rv = ac.createConvolver(), len = ac.sampleRate * 2.2, buf = ac.createBuffer(2, len, ac.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); } rv.buffer = buf; const wet = ac.createGain(); wet.gain.value = 0.32; rv.connect(wet); wet.connect(master);
+            const mus = ac.createGain(); mus.gain.value = 0.07; mus.connect(master); mus.connect(rv);
+            const sfx = ac.createGain(); sfx.gain.value = 0.5; sfx.connect(master); sfx.connect(rv);
+            const nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+            qdA = { ac, master, mus, sfx, nb, next: ac.currentTime + 0.3, step: 0, timer: setInterval(qdMusic, 60) };
+        }
+        function qdAudioStop() { if (!qdA) return; clearInterval(qdA.timer); const a = qdA; qdA = null; try { a.master.gain.setTargetAtTime(0, a.ac.currentTime, 0.1); setTimeout(() => { try { a.master.disconnect(); } catch (e) {} }, 700); } catch (e) {} }
+        const qdHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+        function qdTone(d, t, f, dur, type, v, att, f2) { const a = qdA, o = a.ac.createOscillator(), g = a.ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + (att || 0.005)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(d); o.start(t); o.stop(t + dur + 0.05); }
+        function qdNoise(d, t, dur, f, v, type, q) { const a = qdA, s = a.ac.createBufferSource(); s.buffer = a.nb; const fl = a.ac.createBiquadFilter(); fl.type = type || 'bandpass'; fl.frequency.value = f; if (q) fl.Q.value = q; const g = a.ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(d); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02); }
+        const QD_PROG = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]];
+        function qdMusic() {
+            const a = qdA; if (!a) return;
+            while (a.next < a.ac.currentTime + 0.3) {
+                const t = a.next, st = a.step, beat = st % 8, bar = Math.floor(st / 8), ch = QD_PROG[bar % 4], M = a.mus;
+                if (beat === 0) { ch.forEach((m, k) => qdTone(M, t + k * 0.02, qdHz(m), 2.6, 'sine', 0.22, 0.04)); qdTone(M, t, qdHz(ch[0] - 12), 2.2, 'triangle', 0.3, 0.02); }
+                if (beat === 4) qdTone(M, t, qdHz(ch[0] - 12 + 7), 1.2, 'triangle', 0.18, 0.02);
+                if (beat % 2 === 1) qdNoise(M, t, 0.05, 7000, 0.05, 'highpass');
+                if ((beat === 3 || beat === 6) && Math.random() < 0.7) { const m = ch[Math.floor(Math.random() * 4)] + 12; qdTone(M, t, qdHz(m), 0.9, 'sine', 0.16, 0.01); qdTone(M, t, qdHz(m) * 2, 0.4, 'sine', 0.04, 0.01); }
+                a.next += 60 / 76 / 2; a.step++;
+            }
+        }
+        function qdSfx(k) {
+            const a = qdA; if (!a) return; const t = a.ac.currentTime, D = a.sfx;
+            if (k === 'wall') { qdNoise(D, t, 0.12, 900, 0.9, 'bandpass', 1.2); qdTone(D, t, 180, 0.18, 'sine', 0.6, 0.002, 90); qdNoise(D, t + 0.07, 0.06, 1500, 0.35, 'bandpass', 2); }
+            else if (k === 'land') { qdNoise(D, t, 0.06, 1400, 0.5, 'bandpass', 2); qdTone(D, t, 320, 0.08, 'sine', 0.3, 0.002, 200); }
+            else if (k === 'hop') qdTone(D, t, 520, 0.12, 'sine', 0.15, 0.005, 880);
+            else if (k === 'pick') qdTone(D, t, 900, 0.05, 'triangle', 0.08);
+            else if (k === 'bad') { qdTone(D, t, 150, 0.22, 'square', 0.12); qdTone(D, t + 0.1, 120, 0.25, 'square', 0.1); }
+            else if (k === 'turn') { qdTone(D, t, qdHz(76), 0.5, 'sine', 0.3, 0.005); qdTone(D, t + 0.12, qdHz(83), 0.7, 'sine', 0.3, 0.005); }
+            else if (k === 'tick') qdTone(D, t, 1500, 0.05, 'square', 0.06);
+            else if (k === 'win') [72, 76, 79, 84, 88].forEach((m, i) => { qdTone(D, t + i * 0.12, qdHz(m), 0.9, 'triangle', 0.25, 0.005); qdTone(D, t + i * 0.12, qdHz(m - 12), 0.9, 'sine', 0.2, 0.005); });
+            else if (k === 'lose') [67, 64, 60, 55].forEach((m, i) => qdTone(D, t + i * 0.16, qdHz(m), 0.6, 'triangle', 0.2, 0.005));
+            else if (k === 'start') [60, 67, 72].forEach((m, i) => qdTone(D, t + i * 0.09, qdHz(m), 0.6, 'sine', 0.25, 0.005));
+        }
+        function qdHostStart() {
+            const r = mpRooms.qd, o = r.opts || {}, nb = Math.max(0, Math.min(4 - r.players.length, +o.bots || 0));
+            const list = r.players.map(p => ({ id: p.id, name: p.name })).sort(() => Math.random() - 0.5);
+            const bn = ['체스봇', '미로봇', '벽돌봇'];
+            for (let i = 0; i < nb; i++) list.push({ id: 'bot' + (i + 1), name: bn[i], bot: true });
+            const S = qdNew(list.length);
+            r.H = { S, list, seq: 0, timer: +o.timer || 0, level: o.level == null ? 1 : +o.level, dl: 0, botAt: 0, last: null };
+            mpEmit('qd', { t: 'qd-start', ids: list.map(p => p.id), names: list.map(p => p.name), bots: list.map(p => !!p.bot), timer: r.H.timer });
+            qdHostTurnBegin(); qdHostPub();
+            clearInterval(r.qdTick); r.qdTick = setInterval(qdHostTick, 200);
+        }
+        function qdHostTurnBegin() { const r = mpRooms.qd, H = r.H; H.dl = H.timer ? Date.now() + H.timer * 1000 : 0; H.botAt = H.list[H.S.turn] && H.list[H.S.turn].bot ? Date.now() + 700 + Math.random() * 900 : 0; }
+        function qdPack(S) { return { n: S.n, p: S.pawns.map(p => [p.r, p.c]), l: S.left, o: S.out.map(x => x ? 1 : 0), w: S.walls, t: S.turn, win: S.winner, m: S.moves }; }
+        function qdUnpack(d) { const S = qdNew(d.n); S.pawns = d.p.map(([r, c]) => ({ r, c })); S.left = d.l.slice(); S.out = d.o.map(Boolean); S.walls = d.w.map(w => w.slice()); S.walls.forEach(([r, c, o]) => qdSetWall(S, r, c, o, true)); S.turn = d.t; S.winner = d.win; S.moves = d.m; return S; }
+        function qdHostPub(ev) { const r = mpRooms.qd, H = r.H; H.seq++; mpEmit('qd', { t: 'qd-s', seq: H.seq, st: qdPack(H.S), last: H.last, dl: H.dl ? Math.max(0, H.dl - Date.now()) : 0, ev: ev || null }); }
+        function qdHostDo(i, a, ev) { const r = mpRooms.qd, H = r.H; if (!H || H.S.winner >= 0) return false; if (!qdApply(H.S, i, a)) return false; H.last = Object.assign({ by: i }, a); if (H.S.winner < 0) qdHostTurnBegin(); else { clearInterval(r.qdTick); } qdHostPub(ev); return true; }
+        function qdHostTick() {
+            const r = mpRooms.qd, H = r && r.H; if (!H || H.S.winner >= 0) return; const i = H.S.turn, now = Date.now();
+            if (H.botAt && now >= H.botAt) { H.botAt = 0; const lv = H.level; setTimeout(() => { if (mpRooms.qd && mpRooms.qd.H === H && H.S.turn === i && H.S.winner < 0) qdHostDo(i, qdAI(H.S, i, lv)); }, 0); return; }
+            if (H.dl && now >= H.dl && !H.list[i].bot) { H.dl = 0; qdHostDo(i, qdAI(H.S, i, 0), 'timeout'); }
+        }
+        function qdHostAction(p) { const r = mpRooms.qd, H = r && r.H; if (!H || p.t !== 'qd-a') return; const i = H.list.findIndex(x => x.id === p.from); if (i < 0) return; if (!qdHostDo(i, p.a)) mpEmit('qd', { t: 'qd-no', to: p.from, seq: H.seq }); }
+        function qdHostLeave(id) { const r = mpRooms.qd; if (!r) return; r.players = r.players.filter(p => p.id !== id); const H = r.H; if (!H) return; const i = H.list.findIndex(p => p.id === id); if (i < 0 || H.S.out[i]) return; const t0 = H.S.turn; qdRemove(H.S, i); H.last = { k: 'left', by: i }; if (H.S.winner < 0 && H.S.turn !== t0) qdHostTurnBegin(); qdHostPub('left'); }
+        function qdSend(a) {
+            const r = mpRooms.qd; if (!r || !qx.S) return;
+            if (!qdApply(qdClone(qx.S), qx.me, a)) { qdSfx('bad'); return false; }
+            qx.pending = true;
+            if (r.role === 'host') qdHostDo(qx.me, a); else mpToHost('qd', { t: 'qd-a', a });
+            return true;
+        }
+        function qdOnMsg(p) {
+            const r = mpRooms.qd; if (!r) return; qdL();
+            if (p.from && !p.id) { if (r.role === 'host') qdHostAction(p); return; }
+            if (r.role === 'guest' && p.id !== r.hostId) return;
+            if (p.t === 'qd-start') {
+                r.phase = 'game'; mpShow('qd', 'game');
+                Object.assign(qx, { ids: p.ids, names: p.names, bots: p.bots, me: p.ids.indexOf(r.myId), S: null, seq: 0, ended: false, pending: false, timer: p.timer, hover: null, intro: 0, lastTurn: -1, preview: null });
+                document.getElementById('qd-end').classList.add('hidden');
+                qdFit(); qdSetupScene(p.ids.length); qdRenderCards();
+                cancelAnimationFrame(qx.raf); qx.lastF = 0; qx.raf = requestAnimationFrame(qdFrame);
+                if (!qdA) qdAudioStart(); qdSfx('start');
+                return;
+            }
+            if (p.t === 'qd-no' && p.to === r.myId) { qx.pending = false; qdSfx('bad'); return; }
+            if (p.t === 'qd-s') { if (p.seq <= qx.seq) return; qx.seq = p.seq; qdApplyState(qdUnpack(p.st), p.last, p.dl, p.ev); }
+        }
+        function qdApplyState(S, last, dl, ev) {
+            const Q = qx.Q, prev = qx.S, fresh = !prev; qx.S = S; qx.pending = false; qx.dlAt = dl ? performance.now() + dl : 0; qx.preview = null;
+            if (!Q) return;
+            Q.ghostWall.visible = false; Q.ghostPawn.visible = false; qx.hover = null;
+            S.pawns.forEach((p, i) => { const g = Q.pawns[i]; g.visible = !S.out[i]; const x = qdX(p.c), z = qdZ(p.r); if (fresh || !prev) { g.position.set(x, QD_TOP, z); g.userData.face = qdFace(i); g.rotation.y = g.userData.face; } else if (prev.pawns[i].r !== p.r || prev.pawns[i].c !== p.c) { const far = Math.abs(prev.pawns[i].r - p.r) + Math.abs(prev.pawns[i].c - p.c) > 1; g.userData.hop = { t: 0, dur: far ? 0.5 : 0.36, x0: g.position.x, z0: g.position.z, x1: x, z1: z, h: far ? 1.25 : 0.65 }; g.userData.face = Math.atan2(x - g.position.x, z - g.position.z); qdSfx('hop'); } });
+            const have = prev ? prev.walls.length : 0;
+            for (let k = have; k < S.walls.length; k++) { const w = S.walls[k], i = w[3], tray = Q.trays[i]; let from = null; if (!fresh && tray.children.length) { const m = tray.children[tray.children.length - 1]; from = new THREE.Vector3(); m.getWorldPosition(from); } qdAddWall(Q, w, from, !fresh); }
+            qdSyncTrays(Q, S);
+            S.pawns.forEach((p, i) => { Q.pawns[i].userData.active = S.winner < 0 && S.turn === i; });
+            qdUpdateMarkers(); qdRenderCards();
+            if (ev === 'timeout' && last) qdToast((qx.names[last.by] || '') + ' 시간 초과! 자동으로 뒀어요');
+            if (ev === 'left' && last) qdToast((qx.names[last.by] || '') + ' 님이 나갔어요');
+            if (S.winner < 0 && S.turn !== qx.lastTurn) { qx.lastTurn = S.turn; if (S.turn === qx.me) { qdBanner('내 차례!', QD_CSS[qx.me]); qdSfx('turn'); } }
+            if (S.winner >= 0 && !qx.ended) { qx.ended = true; Q.pawns[S.winner].userData.win = true; Q.pawns.forEach(g => g.userData.active = false); const p = S.pawns[S.winner]; setTimeout(() => { if (!qx.Q) return; qdConfetti(qx.Q, qdX(p.c), qdZ(p.r)); qdSfx(S.winner === qx.me ? 'win' : 'lose'); qdBanner(S.winner === qx.me ? '🏆 승리!' : (qx.names[S.winner] || '') + ' 승리!', QD_CSS[S.winner], 2600); }, 450); setTimeout(qdShowEnd, 2900); }
+        }
+        function qdShowEnd() {
+            const r = mpRooms.qd; if (!r || !qx.S) return; const S = qx.S, w = S.winner;
+            document.getElementById('qd-end-title').textContent = w === qx.me ? '승리! 미로를 먼저 빠져나갔어요 🏆' : '🏆 ' + (qx.names[w] || '?') + ' 승리!';
+            document.getElementById('qd-end-detail').innerHTML = S.pawns.map((p, i) => '<span style="color:' + QD_CSS[i] + '">●</span> ' + escapeHtml(qx.names[i] || '') + (i === w ? ' · 🏁 도착' : S.out[i] ? ' · 나감' : ' · 남은 거리 ' + qdDist(S, i) + '칸') + ' · 벽 ' + (QD_WALLS[S.n] - S.left[i]) + '개 사용').join('<br>') + '<br><span style="opacity:.7">총 ' + S.moves + '수</span>';
+            document.getElementById('qd-end').classList.remove('hidden');
+            r.phase = 'ended';
+        }
+        function qdBanner(txt, col, ms) { const b = document.getElementById('qd-banner'); if (!b) return; b.textContent = txt; b.style.setProperty('--c', col || '#fff'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); clearTimeout(qx.bt); qx.bt = setTimeout(() => b.classList.remove('show'), ms || 1300); }
+        function qdToast(t) { const b = document.getElementById('qd-toast'); if (!b) return; b.textContent = t; b.classList.add('show'); clearTimeout(qx.tt); qx.tt = setTimeout(() => b.classList.remove('show'), 2200); }
+        function qdRenderCards() {
+            const box = document.getElementById('qd-cards'); if (!box || !qx.S && !qx.names) return; const S = qx.S, n = qx.names.length;
+            box.innerHTML = qx.names.map((nm, i) => { const left = S ? S.left[i] : QD_WALLS[n], tot = QD_WALLS[n], act = S && S.winner < 0 && S.turn === i, out = S && S.out[i]; return '<div class="qd-card' + (act ? ' act' : '') + (out ? ' out' : '') + (i === qx.me ? ' me' : '') + '" style="--c:' + QD_CSS[i] + '"><div class="qd-pawn-ic"></div><div class="qd-cinfo"><b>' + escapeHtml(nm) + (qx.bots[i] ? ' 🤖' : '') + (i === qx.me ? ' (나)' : '') + '</b><div class="qd-wl">' + Array.from({ length: tot }, (_, k) => '<i class="' + (k < left ? 'on' : '') + '"></i>').join('') + '</div><small>' + (out ? '나감' : S ? '목표까지 ' + qdDist(S, i) + '칸 · 벽 ' + left : '') + '</small></div>' + (act ? '<div class="qd-tbar"><span id="qd-tbar-' + i + '"></span></div>' : '') + '</div>'; }).join('');
+            const st = document.getElementById('qd-status'); if (st && S) st.textContent = S.winner >= 0 ? '' : S.turn === qx.me ? (qx.S.left[qx.me] > 0 ? '내 차례 · 칸을 눌러 이동하거나 홈에 벽을 세우세요' : '내 차례 · 벽을 다 썼어요! 이동만 가능') : (qx.names[S.turn] || '') + (qx.bots[S.turn] ? ' 생각 중…' : ' 차례 기다리는 중…');
+            document.querySelectorAll('.qd-mode').forEach(b => b.classList.toggle('on', b.dataset.m === qx.mode));
+        }
+        function qdSetupScene(n) {
+            const cv = document.getElementById('qd-canvas'); if (!cv) return;
+            if (!qx.R) { try { qx.R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); qx.R.shadowMap.enabled = true; qx.R.shadowMap.type = THREE.PCFSoftShadowMap;  } catch (e) { qx.noGL = true; document.getElementById('qd-nogl').classList.remove('hidden'); return; } }
+            if (qx.Q) qdDisposeScene();
+            const Q = qx.Q = { goals: [] }; qdBuild(Q, n);
+            Q.cam = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
+            const me = qx.me >= 0 ? qx.me : 0; qx.cam.az = [0, Math.PI, -Math.PI / 2, Math.PI / 2][me]; qx.cam.pol = qx.top ? 0.02 : 0.86; qx.cam.dist = 14.5;
+            qx.camS = { az: qx.cam.az + 2.4, pol: 0.25, dist: 22 };
+            Q.ray = new THREE.Raycaster(); Q.plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -QD_TOP);
+        }
+        function qdDisposeScene() { const Q = qx.Q; if (!Q) return; Q.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); qx.Q = null; }
+        function qdUpdateMarkers() {
+            const Q = qx.Q, S = qx.S; if (!Q || !S) return;
+            while (Q.markers.children.length) { const m = Q.markers.children[0]; Q.markers.remove(m); m.material.dispose(); }
+            const mine = S.winner < 0 && S.turn === qx.me && !qx.pending && !S.out[qx.me];
+            if (mine) qdMoves(S, qx.me).forEach(([r, c]) => { const m = new THREE.Mesh(Q.markGeo, new THREE.MeshBasicMaterial({ color: QD_COL[qx.me], transparent: true, opacity: 0.7, depthWrite: false })); m.position.set(qdX(c), QD_TOP + 0.02, qdZ(r)); m.userData = { r, c }; Q.markers.add(m); });
+            while (Q.pathG.children.length) { const m = Q.pathG.children[0]; Q.pathG.remove(m); m.material.dispose(); }
+            if (qx.showPath) S.pawns.forEach((p, i) => { if (S.out[i]) return; const path = qdPath(S, i); path.slice(1).forEach(([r, c], k) => { const m = new THREE.Mesh(Q.dotGeo, new THREE.MeshBasicMaterial({ color: QD_COL[i], transparent: true, opacity: i === qx.me ? 0.95 : 0.5 })); m.position.set(qdX(c) + (i - 1.5) * 0.12, QD_TOP + 0.1, qdZ(r) + (i - 1.5) * 0.06); Q.pathG.add(m); }); });
+        }
+        function qdPick(ev) {
+            const Q = qx.Q, cv = document.getElementById('qd-canvas'); if (!Q || !cv) return null;
+            const b = cv.getBoundingClientRect(), v = new THREE.Vector2(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
+            Q.ray.setFromCamera(v, Q.cam); const p = new THREE.Vector3(); if (!Q.ray.ray.intersectPlane(Q.plane, p)) return null;
+            const u = p.x / QD_P + 4, w = p.z / QD_P + 4; if (u < -0.6 || u > 8.6 || w < -0.6 || w > 8.6) return null;
+            const cc = Math.round(u), cr = Math.round(w), fu = Math.abs(u - cc), fw = Math.abs(w - cr), center = Math.max(fu, fw) < 0.3;
+            const wc = Math.max(0, Math.min(7, Math.floor(u))), wr = Math.max(0, Math.min(7, Math.floor(w))), du = u - (wc + 0.5), dw = w - (wr + 0.5);
+            let o = Math.abs(du) > Math.abs(dw) ? 'h' : 'v'; if (qx.flip) o = o === 'h' ? 'v' : 'h';
+            return { cell: [cr, cc], center, wall: [wr, wc, o], edge: Math.max(fu, fw) };
+        }
+        function qdTouch() { return !!document.querySelector('#restzone-modal.rz-touch') || matchMedia('(pointer: coarse)').matches; }
+        function qdHover(ev) {
+            if (!qx.Q || !qx.S) return; const Q = qx.Q, S = qx.S, h = qdPick(ev); Q.ghostWall.visible = false; Q.ghostPawn.visible = false; Q.markers.children.forEach(m => m.userData.hover = false); qx.hover = null;
+            if (!h || S.winner >= 0 || S.turn !== qx.me || qx.pending || S.out[qx.me]) { document.getElementById('qd-canvas').style.cursor = 'default'; return; }
+            const moves = qdMoves(S, qx.me), mv = moves.find(([r, c]) => r === h.cell[0] && c === h.cell[1]);
+            const wallMode = qx.mode === 'wall' || (!qdTouch() && qx.mode !== 'move-only' && !(mv && h.center) && h.edge > 0.32);
+            if (!wallMode && mv) { Q.ghostPawn.visible = true; Q.ghostPawn.position.set(qdX(mv[1]), QD_TOP, qdZ(mv[0])); Q.markers.children.forEach(m => { if (m.userData.r === mv[0] && m.userData.c === mv[1]) m.userData.hover = true; }); qx.hover = { k: 'm', r: mv[0], c: mv[1] }; document.getElementById('qd-canvas').style.cursor = 'pointer'; return; }
+            if (wallMode && S.left[qx.me] > 0) { const [r, c, o] = h.wall, ok = qdWallOk(S, qx.me, r, c, o), p = qdWallPose(r, c, o); Q.ghostWall.visible = true; Q.ghostWall.position.set(p.x, 0.38, p.z); Q.ghostWall.rotation.y = p.ry; Q.ghostWall.material.color.setHex(ok ? 0x7dffb0 : 0xff5d73); qx.hover = { k: 'w', r, c, o, ok }; document.getElementById('qd-canvas').style.cursor = ok ? 'pointer' : 'not-allowed'; return; }
+            document.getElementById('qd-canvas').style.cursor = 'default';
+        }
+        function qdClick(ev) {
+            if (qx.drag && qx.drag.moved) return;
+            qdAC(); qdHover(ev); const h = qx.hover; if (!h) return;
+            if (h.k === 'm') { qdSend({ k: 'm', r: h.r, c: h.c }); qx.Q.ghostPawn.visible = false; return; }
+            if (!h.ok) { qdSfx('bad'); const S = qx.S; qdToast(qdWallFits(S, h.r, h.c, h.o) ? '길을 완전히 막는 벽은 세울 수 없어요!' : '다른 벽과 겹쳐요'); return; }
+            if (qdTouch()) { const p = qx.preview; if (!p || p.r !== h.r || p.c !== h.c || p.o !== h.o) { qx.preview = h; qdSfx('pick'); qdToast('한 번 더 누르면 벽을 세워요 · ↻ 로 방향 바꾸기'); return; } }
+            if (qdSend({ k: 'w', r: h.r, c: h.c, o: h.o })) { qx.Q.ghostWall.visible = false; qx.preview = null; }
+        }
+        function qdPointerDown(ev) { qx.drag = { x: ev.clientX, y: ev.clientY, az: qx.cam.az, pol: qx.cam.pol, moved: false, id: ev.pointerId }; }
+        function qdPointerMove(ev) { const d = qx.drag; if (d && (ev.buttons & 1 || ev.pointerType === 'touch')) { const dx = ev.clientX - d.x, dy = ev.clientY - d.y; if (Math.abs(dx) + Math.abs(dy) > 8) d.moved = true; if (d.moved) { qx.cam.az = d.az - dx * 0.006; qx.cam.pol = Math.max(0.02, Math.min(1.25, d.pol - dy * 0.005)); return; } } if (!qdTouch()) qdHover(ev); }
+        function qdPointerUp(ev) { const d = qx.drag; if (d && !d.moved) qdClick(ev); setTimeout(() => { qx.drag = null; }, 0); }
+        function qdWheel(ev) { ev.preventDefault(); qx.cam.dist = Math.max(9, Math.min(22, qx.cam.dist + ev.deltaY * 0.01)); }
+        function qdSetMode(m) { qdL(); qx.mode = m; qx.preview = null; if (qx.Q) qx.Q.ghostWall.visible = false; qdRenderCards(); }
+        function qdFlip() { qdL(); qx.flip = !qx.flip; const b = document.getElementById('qd-flip'); if (b) b.classList.toggle('on', qx.flip); if (qx.preview) { const p = qx.preview, o = p.o === 'h' ? 'v' : 'h'; const ok = qdWallOk(qx.S, qx.me, p.r, p.c, o); qx.preview = Object.assign({}, p, { o, ok }); qx.hover = qx.preview; const pp = qdWallPose(p.r, p.c, o); qx.Q.ghostWall.position.set(pp.x, 0.38, pp.z); qx.Q.ghostWall.rotation.y = pp.ry; qx.Q.ghostWall.material.color.setHex(ok ? 0x7dffb0 : 0xff5d73); } }
+        function qdTogglePath() { qdL(); qx.showPath = !qx.showPath; document.getElementById('qd-path').classList.toggle('on', qx.showPath); qdUpdateMarkers(); }
+        function qdToggleTop() { qdL(); qx.top = !qx.top; qx.cam.pol = qx.top ? 0.02 : 0.86; if (qx.top) qx.cam.az = [0, Math.PI, -Math.PI / 2, Math.PI / 2][Math.max(0, qx.me)]; document.getElementById('qd-top').classList.toggle('on', qx.top); }
+        function qdFit() { const w = document.getElementById('qd-wrap'), c = document.getElementById('qd-canvas'); if (!w || !c) return; const W = w.clientWidth || 900; c.style.height = Math.round(W * (W < 600 ? 0.95 : 9 / 16)) + 'px'; }
+        window.addEventListener('resize', () => { if (mpRooms.qd && mpRooms.qd.phase !== 'waiting') qdFit(); });
+        window.addEventListener('keydown', (e) => {
+            const r = mpRooms.qd; if (!r || r.phase !== 'game' || !qx || document.getElementById('restzone-panel-quoridor').classList.contains('hidden')) return;
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.code === 'KeyR' || e.code === 'Space') { e.preventDefault(); qdFlip(); if (qx.lastEv) qdHover(qx.lastEv); }
+            if (e.code === 'KeyP') qdTogglePath(); if (e.code === 'KeyT') qdToggleTop();
+        });
+        function qdFrame(now) {
+            const r = mpRooms.qd; if (!r || !qx || (r.phase !== 'game' && r.phase !== 'ended')) return;
+            qx.raf = requestAnimationFrame(qdFrame);
+            const dt = Math.min(0.1, qx.lastF ? (now - qx.lastF) / 1000 : 1 / 60); qx.lastF = now;
+            const Q = qx.Q; if (!Q || !qx.R) return;
+            const cv = qx.R.domElement, w = cv.clientWidth, h = cv.clientHeight, pr = Math.min(window.devicePixelRatio || 1, 2);
+            if (qx.sz !== w + 'x' + h + pr) { qx.sz = w + 'x' + h + pr; qx.R.setPixelRatio(pr); qx.R.setSize(w, h, false); Q.cam.aspect = w / h; Q.cam.updateProjectionMatrix(); }
+            const c = qx.camS, t = qx.cam, k = 1 - Math.exp(-dt * (qx.intro < 1.6 ? 1.8 : 6)); qx.intro += dt;
+            let dAz = t.az - c.az; while (dAz > Math.PI) dAz -= 6.283; while (dAz < -Math.PI) dAz += 6.283; c.az += dAz * k; c.pol += (t.pol - c.pol) * k; c.dist += (t.dist * (w / h < 1.3 ? 1.35 : 1) - c.dist) * k;
+            const sh = qx.shake || 0; qx.shake = sh * Math.pow(0.001, dt);
+            Q.cam.position.set(Math.sin(c.az) * Math.sin(c.pol) * c.dist + (Math.random() - 0.5) * sh, Math.cos(c.pol) * c.dist + (Math.random() - 0.5) * sh, Math.cos(c.az) * Math.sin(c.pol) * c.dist);
+            Q.cam.lookAt(0, -0.3, 0);
+            qdStepAnims(Q, dt, now);
+            if (qx.dlAt && qx.S && qx.S.winner < 0) { const left = Math.max(0, qx.dlAt - performance.now()), el = document.getElementById('qd-tbar-' + qx.S.turn); if (el) el.style.width = (left / (qx.timer * 1000) * 100) + '%'; const sec = Math.ceil(left / 1000); if (qx.S.turn === qx.me && sec <= 5 && sec !== qx.lastSec && left > 0) { qx.lastSec = sec; qdSfx('tick'); } }
+            qx.R.render(Q.scene, Q.cam);
+        }
+        function qdWaitingRender(r) {
+            const box = document.getElementById('qd-opts'); if (!box) return;
+            const o = r.opts || (r.opts = { bots: r.players.length < 2 ? 1 : 0, timer: 60, level: 1 }), max = Math.max(0, 4 - r.players.length), nb = Math.min(+o.bots || 0, max);
+            if (r.role === 'host') {
+                const sel = (id, label, vals, cur, fmt) => '<label>' + label + ' <select id="' + id + '">' + vals.map(v => '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + fmt(v) + '</option>').join('') + '</select></label>';
+                box.innerHTML = sel('qd-o-bots', '🤖 컴퓨터', [0, 1, 2, 3].filter(n => n <= max), nb, n => n + '명') + sel('qd-o-level', '🧠 난이도', [0, 1, 2], o.level == null ? 1 : +o.level, n => ['쉬움', '보통', '어려움'][n]) + sel('qd-o-timer', '⏱ 제한시간', [30, 60, 0], +o.timer, n => n ? n + '초' : '없음');
+                const up = () => { r.opts = { bots: +document.getElementById('qd-o-bots').value, level: +document.getElementById('qd-o-level').value, timer: +document.getElementById('qd-o-timer').value }; mpBroadcastLobby('qd'); };
+                ['qd-o-bots', 'qd-o-level', 'qd-o-timer'].forEach(id => { document.getElementById(id).onchange = up; });
+            } else box.innerHTML = '<p>컴퓨터 ' + nb + '명 · 난이도 ' + ['쉬움', '보통', '어려움'][o.level == null ? 1 : +o.level] + ' · 제한시간 ' + (+o.timer ? o.timer + '초' : '없음') + '</p>';
+            const sb = document.getElementById('qd-start-btn'), tot = r.players.length + nb;
+            if (sb && r.role === 'host') { sb.disabled = tot < 2; sb.innerText = tot < 2 ? '2명 이상(컴퓨터 포함) 모이면 시작' : tot + '인 쿼리도 시작' + (tot === 3 ? ' (3인 변형)' : ''); }
+        }
+        function qdCleanup(r) { clearInterval(r.qdTick); r.H = null; if (qx) { cancelAnimationFrame(qx.raf); qx.S = null; qx.seq = 0; qdDisposeScene(); } const e = document.getElementById('qd-end'); if (e) e.classList.add('hidden'); qdAudioStop(); }
+        MP_HOOKS.qd = { onMsg: qdOnMsg, hostStart: qdHostStart, hostAction: qdHostAction, hostLeave: qdHostLeave, cleanup: qdCleanup, onWaitingRender: qdWaitingRender, canStart: (r) => r.players.length + Math.min(+((r.opts || {}).bots) || 0, 4 - r.players.length) >= 2, leaveMsg: () => '진행 중인 쿼리도에서 나갈까요?' };
+
         const RZ_REMATCH = {
             chess: { o: () => chess, hello: (p) => chessHandleHello(p), end: 'chess-end' },
             go: { o: () => go, hello: (p) => { go.helloBusy = false; goHandleHello(p); }, end: 'go-end' },
@@ -22669,7 +23249,7 @@
             bball: { o: () => bbk, hello: (p) => bbHandleHello(p), end: 'bb-end' },
             cnr: { o: () => cnr, hello: (p) => cnrHandleHello(p), end: 'cnr-state-result' },
         };
-        const RZ_MP_AGAIN = { rm: 'rm-end', un: 'un-end', kk: 'kk-end', hg: 'hg-end', wb: 'wb-end', mq: 'mq-end', jb: 'jb-end', kr: 'kr-end' };
+        const RZ_MP_AGAIN = { rm: 'rm-end', un: 'un-end', kk: 'kk-end', hg: 'hg-end', wb: 'wb-end', mq: 'mq-end', jb: 'jb-end', kr: 'kr-end', qd: 'qd-end' };
         function rzRematchObj(g) { const d = RZ_REMATCH[g]; try { return d && d.o(); } catch (e) { return null; } }
         function rzRematchClick(g) {
             const o = rzRematchObj(g); if (!o || o.phase !== 'ended' || !o.channel) return;
