@@ -2713,6 +2713,11 @@
                 </section>
 
                 <section class="card p-6 space-y-3">
+                    <h2 class="font-bold text-lg">오프라인 만남 수요</h2>
+                    <div id="admin-offline-stats" class="space-y-2 text-sm"></div>
+                </section>
+
+                <section class="card p-6 space-y-3">
                     <h2 class="font-bold text-lg">최근 예약</h2>
                     <div id="admin-bookings-list" class="space-y-2 text-sm"></div>
                 </section>
@@ -3132,6 +3137,26 @@
             </div>
             <p class="text-sm" id="booking-modal-slot-info" style="color:var(--ink-soft);"></p>
             <textarea id="booking-reason" rows="3" placeholder="상담받고 싶은 내용을 간단히 적어주세요" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-slate-400"></textarea>
+            <div id="bk-off" class="space-y-2">
+                <p class="text-sm font-bold"><i class="fa-solid fa-people-arrows mr-1"></i>화상 상담 뒤에 오프라인으로도 만나고 싶나요?</p>
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                    <button type="button" data-pref="online" onclick="bkOffPick('online')" class="bk-off-opt ghost-btn rounded-xl py-2 px-1 text-xs leading-tight" style="text-align:center;"><i style="display:block;margin:0 auto 4px;" class="fa-solid fa-video"></i>온라인으로<br>충분해요</button>
+                    <button type="button" data-pref="offline" onclick="bkOffPick('offline')" class="bk-off-opt ghost-btn rounded-xl py-2 px-1 text-xs leading-tight" style="text-align:center;"><i style="display:block;margin:0 auto 4px;" class="fa-solid fa-handshake"></i>오프라인도<br>원해요</button>
+                    <button type="button" data-pref="unsure" onclick="bkOffPick('unsure')" class="bk-off-opt ghost-btn rounded-xl py-2 px-1 text-xs leading-tight" style="text-align:center;"><i style="display:block;margin:0 auto 4px;" class="fa-solid fa-circle-question"></i>상담해 보고<br>정할래요</button>
+                </div>
+                <div id="bk-off-loc" class="hidden space-y-2 rounded-xl p-3" style="background:var(--surface-2, rgba(148,163,184,.12));">
+                    <p class="text-xs" style="color:var(--ink-soft);">가까운 곳에서 만날 수 있도록 사는 동네를 알려주세요. (선택)</p>
+                    <div class="flex gap-2">
+                        <select id="bk-off-gu" class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-sm outline-none focus:border-slate-400 flex-shrink-0">
+                            <option value="">구 선택</option>
+                            <option>동구</option><option>중구</option><option>서구</option><option>유성구</option><option>대덕구</option>
+                            <option value="대전 외">대전 외 지역</option>
+                        </select>
+                        <input id="bk-off-dong" maxlength="20" placeholder="동 (예: 둔산2동)" class="min-w-0 flex-1 bg-slate-50 border border-slate-200 rounded-xl p-2 text-sm outline-none focus:border-slate-400">
+                    </div>
+                    <label class="flex items-start gap-2 text-xs" style="color:var(--ink-soft);"><input id="bk-off-agree" type="checkbox" class="mt-0.5">동 이름은 멘토와 운영진만 볼 수 있고, 이름 없이 동 단위로 묶어 청년 지원 시설 접근성 분석에 쓰여요. 이에 동의해요.</label>
+                </div>
+            </div>
             <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 text-xs text-amber-800">
                 <i class="fa-solid fa-circle-info mr-1"></i> 보증금 15,000원 · 노쇼 시 환급되지 않습니다. (결제 연동 준비 중 — 예약은 정상 접수됩니다)
             </div>
@@ -14281,6 +14306,7 @@
             pendingSlot = slot;
             document.getElementById('booking-modal-slot-info').innerText = `${viewingMentor.name} 멘토 · ${formatDateTime(slot.start_time)} ~ ${formatDateTime(slot.end_time)}`;
             document.getElementById('booking-reason').value = '';
+            bkOffReset();
             document.getElementById('booking-modal').classList.remove('hidden');
         }
         function closeBookingModal() { document.getElementById('booking-modal').classList.add('hidden'); }
@@ -14288,17 +14314,119 @@
         async function confirmBooking() {
             const reason = document.getElementById('booking-reason').value.trim();
             if (!reason) return showToast('상담받고 싶은 내용을 입력해주세요.', 'error');
+            const off = bkOffRead();
+            if (!off) return showToast('오프라인 만남 희망 여부를 골라주세요.', 'error');
+            if (off.bad) return showToast(off.bad, 'error');
             const { data, error } = await supabaseClient.rpc('book_slot', { p_slot_id: pendingSlot.id, p_reason: reason });
             if (error) {
                 console.error('book_slot 에러 전체:', error);
                 showToast('예약 실패: ' + (error.message || JSON.stringify(error)), 'error');
                 return;
             }
+            await bkOffSave(data, off);
             closeBookingModal();
             showToast('예약 신청 완료! 멘토 승인을 기다려주세요.', 'success');
             remRefreshSoon();
             showView('view-mentee-bookings');
             renderMenteeBookings();
+        }
+
+        let bkOffPref = null;
+        const BK_OFF_LABEL = { online: '온라인만', offline: '오프라인 희망', unsure: '오프라인 미정' };
+        function bkOffReset() {
+            bkOffPref = null;
+            document.querySelectorAll('.bk-off-opt').forEach(b => { b.classList.remove('accent-btn'); b.classList.add('ghost-btn'); });
+            document.getElementById('bk-off-loc').classList.add('hidden');
+            document.getElementById('bk-off-gu').value = '';
+            document.getElementById('bk-off-dong').value = '';
+            document.getElementById('bk-off-agree').checked = false;
+        }
+        function bkOffPick(p) {
+            bkOffPref = p;
+            document.querySelectorAll('.bk-off-opt').forEach(b => {
+                const on = b.dataset.pref === p;
+                b.classList.toggle('accent-btn', on);
+                b.classList.toggle('ghost-btn', !on);
+            });
+            document.getElementById('bk-off-loc').classList.toggle('hidden', p === 'online');
+        }
+        function bkOffRead() {
+            if (!bkOffPref) return null;
+            let gu = '', dong = '';
+            if (bkOffPref !== 'online') {
+                gu = document.getElementById('bk-off-gu').value;
+                dong = document.getElementById('bk-off-dong').value.trim().replace(/\s+/g, '');
+                if (dong && !gu) return { bad: '동을 적었다면 구도 골라주세요.' };
+                if ((gu || dong) && !document.getElementById('bk-off-agree').checked) return { bad: '동네 정보를 남기려면 동의에 체크해주세요.' };
+                if (dong && !/[동가리읍면]$/.test(dong)) dong += '동';
+            }
+            return { pref: bkOffPref, gu, dong };
+        }
+        async function bkOffSave(rpcData, off) {
+            try {
+                let id = typeof rpcData === 'string' ? rpcData : (rpcData && (rpcData.id || rpcData.booking_id)) || null;
+                if (!id) {
+                    const { data: last } = await supabaseClient.from('bookings').select('id')
+                        .eq('mentee_id', currentUser.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+                    id = last && last.id;
+                }
+                if (!id) return;
+                const { error } = await supabaseClient.rpc('set_booking_offline', { p_booking_id: id, p_pref: off.pref, p_gu: off.gu, p_dong: off.dong });
+                if (error) console.warn('set_booking_offline', error);
+            } catch (e) { console.warn('set_booking_offline', e); }
+        }
+        function bkOffBadge(b) {
+            if (!b || !b.offline_pref) return '';
+            const loc = [b.offline_gu, b.offline_dong].filter(Boolean).join(' ');
+            const icon = b.offline_pref === 'online' ? 'fa-video' : b.offline_pref === 'offline' ? 'fa-handshake' : 'fa-circle-question';
+            return `<span class="pill inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold ghost-btn mt-1"><i class="fa-solid ${icon}"></i>${BK_OFF_LABEL[b.offline_pref] || ''}${loc ? ' · ' + escapeHtml(loc) : ''}</span>`;
+        }
+        function bkOffStats(bookings) {
+            const box = document.getElementById('admin-offline-stats');
+            if (!box) return;
+            const rows = (bookings || []).filter(b => b.offline_pref);
+            window.__bkOffRows = rows;
+            if (!rows.length) { box.innerHTML = `<p style="color:var(--ink-soft);">아직 응답이 없어요. (Supabase에 오프라인 컬럼을 추가했는지 확인하세요)</p>`; return; }
+            const cnt = { online: 0, offline: 0, unsure: 0 };
+            rows.forEach(b => { cnt[b.offline_pref] = (cnt[b.offline_pref] || 0) + 1; });
+            const pct = k => Math.round(cnt[k] / rows.length * 100);
+            const byDong = {};
+            rows.filter(b => b.offline_pref !== 'online' && b.offline_gu).forEach(b => {
+                const k = b.offline_gu + (b.offline_dong ? ' ' + b.offline_dong : ' (동 미기재)');
+                byDong[k] = byDong[k] || { offline: 0, unsure: 0 };
+                byDong[k][b.offline_pref]++;
+            });
+            const list = Object.entries(byDong).sort((a, b) => (b[1].offline + b[1].unsure) - (a[1].offline + a[1].unsure));
+            const max = list.length ? list[0][1].offline + list[0][1].unsure : 1;
+            box.innerHTML = `
+                <p>응답 <strong>${rows.length}</strong>건 · 오프라인 희망 <strong>${cnt.offline}</strong> (${pct('offline')}%) · 미정 <strong>${cnt.unsure}</strong> (${pct('unsure')}%) · 온라인만 <strong>${cnt.online}</strong> (${pct('online')}%)</p>
+                <div class="rounded-full overflow-hidden" style="display:flex;height:12px;background:rgba(148,163,184,.2);">
+                    <div style="width:${pct('offline')}%;background:var(--accent);"></div>
+                    <div style="width:${pct('unsure')}%;background:var(--accent);opacity:.45;"></div>
+                </div>
+                <div class="space-y-1.5 pt-1">${list.length ? list.map(([k, v]) => `
+                    <div class="flex items-center gap-2">
+                        <span class="truncate" style="width:8rem;flex-shrink:0;">${escapeHtml(k)}</span>
+                        <div class="rounded-full overflow-hidden" style="flex:1;display:flex;height:10px;background:rgba(148,163,184,.15);">
+                            <div style="width:${v.offline / max * 100}%;background:var(--accent);"></div>
+                            <div style="width:${v.unsure / max * 100}%;background:var(--accent);opacity:.45;"></div>
+                        </div>
+                        <span class="text-xs" style="width:3.5rem;text-align:right;color:var(--ink-soft);">${v.offline} · ${v.unsure}</span>
+                    </div>`).join('') : `<p style="color:var(--ink-soft);">동네를 남긴 응답이 아직 없어요.</p>`}</div>
+                <p class="text-xs" style="color:var(--ink-soft);">막대 진한 색 = 오프라인 희망, 연한 색 = 미정. CSV에는 이름 없이 날짜·응답·구·동만 들어가요.</p>
+                <button onclick="bkOffCsv()" class="ghost-btn px-3 py-1.5 rounded-full text-xs"><i class="fa-solid fa-file-csv mr-1"></i>CSV 내려받기</button>`;
+        }
+        function bkOffCsv() {
+            const rows = window.__bkOffRows || [];
+            const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+            const lines = [['예약일', '응답', '구', '동', '상태'].map(esc).join(',')]
+                .concat(rows.map(b => [String(b.created_at || '').slice(0, 10), b.offline_pref, b.offline_gu, b.offline_dong, b.status].map(esc).join(',')));
+            const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'offline_demand_' + new Date().toISOString().slice(0, 10) + '.csv';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         }
 
         // 즉석(예약 없이 열린) 상담방에 바로 입장 요청
@@ -14341,6 +14469,7 @@
                             <p class="font-bold">${mentor?.name || ''} 멘토</p>
                             <p class="text-sm" style="color:var(--ink-soft);">${slotTime}</p>
                             <p class="text-sm mt-1">${escapeHtml(b.reason || '')}</p>
+                            ${bkOffBadge(b)}
                         </div>
                         <span class="pill px-2.5 py-1 text-xs font-bold ghost-btn">${statusLabel[b.status] || b.status}</span>
                     </div>
@@ -14391,6 +14520,7 @@
                     <div>
                         <p class="font-bold">${menteeProfile?.name || '멘티'} · ${b.availability_slots ? formatDateTime(b.availability_slots.start_time) : ''}</p>
                         <p class="text-sm" style="color:var(--ink-soft);">${escapeHtml(b.reason || '')}</p>
+                        ${bkOffBadge(b)}
                     </div>
                     <div class="flex gap-2">
                         <button onclick="respondBooking('${b.id}', true)" class="accent-btn px-3 py-1.5 rounded-full text-xs">승인</button>
@@ -14436,6 +14566,7 @@
                     <div>
                         <p class="font-bold">${menteeProfile?.name || '멘티'} · ${b.availability_slots ? formatDateTime(b.availability_slots.start_time) : ''}</p>
                         <p class="text-sm" style="color:var(--ink-soft);">${escapeHtml(b.reason || '')}</p>
+                        ${bkOffBadge(b)}
                     </div>
                     <div class="flex gap-2">
                         <button onclick="startScheduledRoom('${b.id}')" class="accent-btn px-3 py-1.5 rounded-full text-xs">상담 시작</button>
@@ -15054,8 +15185,10 @@
                     <div class="border border-slate-100 rounded-xl p-3 flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-xs" style="color:var(--ink-soft);">${formatDateTime(b.created_at)}</span>
                         <span>${escapeHtml(b.reason || '')}</span>
+                        ${bkOffBadge(b)}
                         <span class="pill px-2 py-0.5 text-xs font-bold ghost-btn">${b.status}</span>
                     </div>`).join('');
+            bkOffStats(bookings);
         }
 
         // ---- 관리자 임명 / 해임 (최고 관리자 전용) ----
