@@ -20505,7 +20505,7 @@
             S.ents = new Array(n);
             for (let i = 0; i < n; i++) {
                 const id = ids[i], pi = i < act.length ? act[i] : -1, [x, y] = spot();
-                S.ents[id] = { id, pi, x, y, h: Math.random() * 6.283, st: 0, t: mqRnd(0.2, 2.5), o: pi >= 0 ? pOut[i] : nOut[i - act.length], spd: pi >= 0 ? MQ.WALK : mqRnd(48, 64), tx: -1, ty: -1, exp: 0, ncd: 0, cd: 0, sw: 0, dance: 0, mk: 1, sm: 1, fx: 0, fy: 0, stk: 0, sx: x, sy: y, wd: -1 };
+                S.ents[id] = { id, pi, x, y, h: Math.random() * 6.283, st: 0, t: Math.random() < 0.35 ? mqRnd(0, 0.4) : mqRnd(0.4, 3), o: pi >= 0 ? pOut[i] : nOut[i - act.length], spd: pi >= 0 ? MQ.WALK : mqRnd(48, 64), tx: -1, ty: -1, exp: 0, ncd: 0, cd: 0, sw: 0, dance: 0, mk: 1, sm: 1, fx: 0, fy: 0, stk: 0, sx: x, sy: y, wd: -1 };
                 if (pi >= 0) { const P = S.plays[pi]; P.eid = id; P.letters = 0; P.alive = true; P.trail = [[Math.round(x), Math.round(y)]]; P.tt = 0; }
             }
             S.plays.forEach(P => { if (P.gone) { P.eid = -1; P.alive = false; P.letters = 0; } });
@@ -20672,7 +20672,7 @@
                 S.rt -= dt;
                 const el = MQ.ROUND - S.rt;
                 S.sched = S.sched.filter(s => {
-                    if (MQ.ROUND - s.at > S.rt) return true;
+                    if (S.rt > MQ.ROUND - s.at) return true;
                     if (s.k === 'waltz') { S.wz = { warn: 1.6, t: 5.5 }; mqEv(S, { k: 'waltzw' }); }
                     if (s.k === 'dark') { S.dark = 7; mqEv(S, { k: 'dark' }); }
                     return false;
@@ -20686,7 +20686,7 @@
             }
             for (const e of S.ents) {
                 if (e.pi >= 0) mqPlayerTick(S, e, S.plays[e.pi], inputs[e.pi] || {}, dt);
-                else mqNpcTick(S, e, dt);
+                else if (S.phase !== 'intro') mqNpcTick(S, e, dt);
             }
             const E = S.ents, R2 = MQ.R * 2 - 2;
             for (let i = 0; i < E.length; i++) {
