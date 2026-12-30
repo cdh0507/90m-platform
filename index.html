@@ -24271,9 +24271,9 @@
             function pvOf(m, d) { const us = [], pv = []; let x = m; while (x && pv.length < d) { const l = gen(false); if (!l.includes(x)) break; const u = make(x); if (chk(side ^ 1)) { undo(u); break; } us.push(u); pv.push(uci(x)); const key = lo ^ (side ? ZS[0] : 0) ^ ZC[castle] ^ (ep >= 0 ? ZE[ep] : 0), k2 = hi ^ (side ? ZS[1] : 0) ^ ZC2[castle] ^ (ep >= 0 ? ZE2[ep] : 0); x = tk[key & TT - 1] === k2 ? tm[key & TT - 1] : 0; } while (us.length) undo(us.pop()); return pv; }
             onmessage = (e) => {
                 const q = e.data; setFen(q.fen); stop = false; nodes = 0; tEnd = Date.now() + (q.ms || 500); hist = new Int32Array(16 * 128); kil = []; rep = [lo ^ (side ? ZS[0] : 0)]; tk.fill(0);
-                const root = gen(false).filter(m => { const u = make(m), ok = !chk(side ^ 1); undo(u); return ok; }); let R = root.map(m => ({ m, v: 0 })), done = 0, res = [];
+                const root = gen(false).filter(m => { const u = make(m), ok = !chk(side ^ 1); undo(u); return ok; }); let R = root.map(m => ({ m, v: 0 })), done = 0, res = []; const S0 = new Map(); if (q.all) root.forEach(m => { const u = make(m); S0.set(m, -evl()); undo(u); });
                 for (let d = 1; d <= (q.depth || 40) && R.length; d++) {
-                    const n = Math.min(q.multi || 1, R.length), cur = []; let al = -30000;
+                    const n = q.all ? R.length : Math.min(q.multi || 1, R.length), cur = []; let al = -30000;
                     for (let i = 0; i < R.length; i++) {
                         const u = make(R[i].m); let v; if (i < n) v = -srch(d - 1, -30000, 30000, 1, true); else { v = -srch(d - 1, -al - 1, -al, 1, true); if (!stop && v > al) v = -srch(d - 1, -30000, -al, 1, true); } undo(u); if (stop) break;
                         cur.push({ m: R[i].m, v }); al = cur.map(x => x.v).sort((a, b) => b - a)[n - 1]; if (al === undefined) al = -30000;
@@ -24281,7 +24281,7 @@
                     if (stop && done) break; const seen = new Set(cur.map(x => x.m)); cur.sort((a, b) => b.v - a.v); R = cur.concat(R.filter(x => !seen.has(x.m)));
                     done = d; res = R.slice(0, n).map(x => ({ v: x.v, m: x.m })); if (stop || Math.abs(R[0].v) > 28900 && d > 4 && 29000 - Math.abs(R[0].v) <= d) break;
                 }
-                postMessage({ id: q.id, depth: done, lines: res.map(x => ({ cp: Math.abs(x.v) > 28000 ? null : x.v, mate: Math.abs(x.v) > 28000 ? (x.v > 0 ? Math.ceil((29000 - x.v) / 2) : -Math.ceil((29000 + x.v) / 2)) : null, pv: pvOf(x.m, 8) })) });
+                postMessage({ id: q.id, depth: done, lines: res.map(x => ({ cp: Math.abs(x.v) > 28000 ? null : x.v, mate: Math.abs(x.v) > 28000 ? (x.v > 0 ? Math.ceil((29000 - x.v) / 2) : -Math.ceil((29000 + x.v) / 2)) : null, pv: q.all ? [uci(x.m)] : pvOf(x.m, 8), st: S0.get(x.m) })) });
             };
         }
         const CE_CDN = 'https://cdn.jsdelivr.net/npm/stockfish@10.0.2/src/';
@@ -24317,7 +24317,7 @@
                 if (E.sf && !c.weak && ceSafe(c.fen)) {
                     c.L = []; c.js = false; const w = E.sf; w.postMessage('setoption name MultiPV value ' + (c.multi || 1)); w.postMessage('setoption name Skill Level value ' + (c.skill == null ? 20 : c.skill)); w.postMessage('position fen ' + c.fen); w.postMessage('go ' + (c.depth ? 'depth ' + c.depth + ' ' : '') + 'movetime ' + c.ms);
                     c.to = setTimeout(() => { if (E.cur !== c) return; try { E.sf.terminate(); } catch (e) {} E.sf = null; E.name = 'js'; E.cur = null; E.q.unshift(c); next(); }, c.ms + 6000);
-                } else { c.js = true; js().postMessage({ id: c.id, fen: c.fen, ms: c.ms, multi: c.multi || 1, depth: c.weak ? c.depth : 40 }); }
+                } else { c.js = true; js().postMessage({ id: c.id, fen: c.fen, ms: c.ms, multi: c.multi || 1, all: !!c.all, depth: c.weak ? c.depth : 40 }); }
             };
             E.go = (o) => new Promise(ok => { E.q.push(Object.assign({ id: ++E.seq, ok }, o)); next(); });
             E.clear = () => { E.q = []; const c = E.cur; if (c) { c.cancel = true; if (!c.js && E.sf) E.sf.postMessage('stop'); } };
@@ -24331,9 +24331,14 @@
         const CQ_ORDER = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inaccuracy', 'mistake', 'miss', 'blunder'];
         const CHESS_BOOK = (() => { const m = new Map(); '이탈리안 게임|e2e4e7e5g1f3b8c6f1c4f8c5c2c3g8f6d2d3d7d6e1g1e8g8/이탈리안 게임|e2e4e7e5g1f3b8c6f1c4f8c5e1g1g8f6d2d3e8g8/이탈리안 · 지우오코 피아노|e2e4e7e5g1f3b8c6f1c4f8c5c2c3g8f6d2d4e5d4c3d4c5b4/에반스 갬빗|e2e4e7e5g1f3b8c6f1c4f8c5b2b4c5b4c2c3b4a5d2d4/투 나이츠 디펜스|e2e4e7e5g1f3b8c6f1c4g8f6f3g5d7d5e4d5c6a5c4b5c7c6/투 나이츠 디펜스|e2e4e7e5g1f3b8c6f1c4g8f6d2d3f8c5c2c3/루이 로페즈|e2e4e7e5g1f3b8c6f1b5a7a6b5a4g8f6e1g1f8e7f1e1b7b5a4b3d7d6c2c3e8g8h2h3/루이 로페즈 · 베를린|e2e4e7e5g1f3b8c6f1b5g8f6e1g1f6e4d2d4e4d6b5c6d7c6d4e5d6f5d1d8e8d8/루이 로페즈 · 베를린|e2e4e7e5g1f3b8c6f1b5g8f6d2d3f8c5c2c3e8g8/루이 로페즈 · 교환|e2e4e7e5g1f3b8c6f1b5a7a6b5c6d7c6e1g1f7f6/스카치 게임|e2e4e7e5g1f3b8c6d2d4e5d4f3d4g8f6d4c6b7c6e4e5d8e7d1e2f6d5/스카치 게임|e2e4e7e5g1f3b8c6d2d4e5d4f3d4f8c5c1e3d8f6c2c3g8e7/포 나이츠 게임|e2e4e7e5g1f3b8c6b1c3g8f6f1b5f8b4e1g1e8g8d2d3d7d6/페트로프 디펜스|e2e4e7e5g1f3g8f6f3e5d7d6e5f3f6e4d2d4d6d5f1d3b8c6e1g1f8e7/필리도어 디펜스|e2e4e7e5g1f3d7d6d2d4e5d4f3d4g8f6b1c3f8e7/킹스 갬빗|e2e4e7e5f2f4e5f4g1f3g7g5h2h4g5g4f3e5/비엔나 게임|e2e4e7e5b1c3g8f6f2f4d7d5f4e5f6e4g1f3f8e7/비숍 오프닝|e2e4e7e5f1c4g8f6d2d3c7c6g1f3d7d5/시실리안 · 나이도프|e2e4c7c5g1f3d7d6d2d4c5d4f3d4g8f6b1c3a7a6c1e3e7e5d4b3c8e6/시실리안 · 나이도프|e2e4c7c5g1f3d7d6d2d4c5d4f3d4g8f6b1c3a7a6c1g5e7e6f2f4f8e7/시실리안 · 드래곤|e2e4c7c5g1f3d7d6d2d4c5d4f3d4g8f6b1c3g7g6c1e3f8g7f2f3e8g8d1d2b8c6/시실리안 · 스베시니코프|e2e4c7c5g1f3b8c6d2d4c5d4f3d4g8f6b1c3e7e5d4b5d7d6c1g5a7a6b5a3b7b5/시실리안 · 타이마노프|e2e4c7c5g1f3e7e6d2d4c5d4f3d4b8c6b1c3d8c7c1e3a7a6/시실리안 · 칸|e2e4c7c5g1f3e7e6d2d4c5d4f3d4a7a6f1d3g8f6e1g1/시실리안 · 가속 드래곤|e2e4c7c5g1f3b8c6d2d4c5d4f3d4g7g6b1c3f8g7c1e3g8f6/시실리안 · 로솔리모|e2e4c7c5g1f3b8c6f1b5g7g6e1g1f8g7f1e1/시실리안 · 알라핀|e2e4c7c5c2c3g8f6e4e5f6d5d2d4c5d4g1f3b8c6c3d4d7d6/시실리안 · 알라핀|e2e4c7c5c2c3d7d5e4d5d8d5d2d4g8f6g1f3/시실리안 · 클로즈드|e2e4c7c5b1c3b8c6g2g3g7g6f1g2f8g7d2d3d7d6/프렌치 디펜스|e2e4e7e6d2d4d7d5b1c3g8f6c1g5f8e7e4e5f6d7g5e7d8e7f2f4/프렌치 · 위나베르|e2e4e7e6d2d4d7d5b1c3f8b4e4e5c7c5a2a3b4c3b2c3g8e7/프렌치 · 어드밴스|e2e4e7e6d2d4d7d5e4e5c7c5c2c3b8c6g1f3d8b6a2a3/프렌치 · 타라쉬|e2e4e7e6d2d4d7d5b1d2g8f6e4e5f6d7f1d3c7c5c2c3b8c6/프렌치 · 교환|e2e4e7e6d2d4d7d5e4d5e6d5g1f3g8f6f1d3f8d6e1g1e8g8/카로칸 디펜스|e2e4c7c6d2d4d7d5b1c3d5e4c3e4c8f5e4g3f5g6h2h4h7h6g1f3b8d7/카로칸 · 어드밴스|e2e4c7c6d2d4d7d5e4e5c8f5g1f3e7e6f1e2c6c5/카로칸 · 교환|e2e4c7c6d2d4d7d5e4d5c6d5f1d3b8c6c2c3g8f6/스칸디나비안 디펜스|e2e4d7d5e4d5d8d5b1c3d5a5d2d4g8f6g1f3c7c6/스칸디나비안 디펜스|e2e4d7d5e4d5g8f6d2d4f6d5g1f3/피르츠 디펜스|e2e4d7d6d2d4g8f6b1c3g7g6g1f3f8g7f1e2e8g8e1g1/모던 디펜스|e2e4g7g6d2d4f8g7b1c3d7d6c1e3/알레킨 디펜스|e2e4g8f6e4e5f6d5d2d4d7d6g1f3c8g4/퀸스 갬빗 거절|d2d4d7d5c2c4e7e6b1c3g8f6c1g5f8e7e2e3e8g8g1f3h7h6g5h4b7b6/퀸스 갬빗 거절 · 교환|d2d4d7d5c2c4e7e6b1c3g8f6c4d5e6d5c1g5f8e7e2e3/퀸스 갬빗 수락|d2d4d7d5c2c4d5c4g1f3g8f6e2e3e7e6f1c4c7c5e1g1a7a6/슬라브 디펜스|d2d4d7d5c2c4c7c6g1f3g8f6b1c3d5c4a2a4c8f5e2e3e7e6f1c4f8b4/세미 슬라브|d2d4d7d5c2c4c7c6g1f3g8f6b1c3e7e6e2e3b8d7f1d3d5c4d3c4b7b5/타라쉬 디펜스|d2d4d7d5c2c4e7e6b1c3c7c5c4d5e6d5g1f3b8c6g2g3/카탈란 오프닝|d2d4g8f6c2c4e7e6g2g3d7d5f1g2f8e7g1f3e8g8e1g1d5c4/님조 인디언|d2d4g8f6c2c4e7e6b1c3f8b4e2e3e8g8f1d3d7d5g1f3c7c5e1g1/님조 인디언|d2d4g8f6c2c4e7e6b1c3f8b4d1c2e8g8a2a3b4c3c2c3/퀸스 인디언|d2d4g8f6c2c4e7e6g1f3b7b6g2g3c8a6b2b3f8b4c1d2b4e7/보고 인디언|d2d4g8f6c2c4e7e6g1f3f8b4c1d2d8e7/킹스 인디언|d2d4g8f6c2c4g7g6b1c3f8g7e2e4d7d6g1f3e8g8f1e2e7e5e1g1b8c6d4d5c6e7/킹스 인디언 · 제미쉬|d2d4g8f6c2c4g7g6b1c3f8g7e2e4d7d6f2f3e8g8c1e3/그륀펠트 디펜스|d2d4g8f6c2c4g7g6b1c3d7d5c4d5f6d5e2e4d5c3b2c3f8g7g1f3c7c5/모던 베노니|d2d4g8f6c2c4c7c5d4d5e7e6b1c3e6d5c4d5d7d6e2e4g7g6/벤코 갬빗|d2d4g8f6c2c4c7c5d4d5b7b5c4b5a7a6/더치 디펜스|d2d4f7f5g2g3g8f6f1g2e7e6g1f3f8e7e1g1e8g8c2c4d7d6/런던 시스템|d2d4d7d5c1f4g8f6e2e3c7c5c2c3b8c6b1d2e7e6g1f3f8d6/런던 시스템|d2d4g8f6c1f4e7e6e2e3c7c5c2c3d7d5g1f3/런던 시스템|d2d4d7d5g1f3g8f6c1f4e7e6e2e3f8d6f4g3e8g8/콜레 시스템|d2d4d7d5g1f3g8f6e2e3e7e6f1d3c7c5c2c3b8c6/트롬포프스키|d2d4g8f6c1g5f6e4g5f4d7d5/잉글리시 오프닝|c2c4e7e5b1c3g8f6g1f3b8c6g2g3d7d5c4d5f6d5f1g2d5b6/잉글리시 · 대칭|c2c4c7c5g1f3g8f6b1c3b8c6g2g3g7g6f1g2f8g7/레티 오프닝|g1f3d7d5c2c4e7e6g2g3g8f6f1g2f8e7e1g1e8g8/레티 오프닝|g1f3d7d5g2g3g8f6f1g2g7g6e1g1f8g7d2d3/킹스 인디언 어택|g1f3g8f6g2g3g7g6f1g2f8g7e1g1e8g8d2d3d7d6/라르센 오프닝|b2b3e7e5c1b2b8c6e2e3g8f6/버드 오프닝|f2f4d7d5g1f3g7g6g2g3f8g7/스코틀랜드 갬빗|e2e4e7e5g1f3b8c6d2d4e5d4f1c4g8f6e1g1f6e4f1e1d7d5/다니시 갬빗|e2e4e7e5d2d4e5d4c2c3d4c3f1c4c3b2c1b2/엘리펀트 갬빗|e2e4e7e5g1f3d7d5e4d5e5e4'.split('/').forEach(l => { const [n, u] = l.split('|'); for (let i = 4; i <= u.length; i += 4) { const k = u.slice(0, i); if (!m.has(k) || i === u.length) m.set(k, i >= 12 || i === u.length ? n : (m.get(k) || '')); } }); return m; })();
         const CHESS_LV = [
-            { n: '새싹', d: '이제 막 규칙을 배웠어요', w: [1, 260], j: [1, 260, 200] }, { n: '초보', d: '자주 실수해요', w: [2, 140], j: [2, 140, 300] }, { n: '입문', d: '한 수 앞을 봐요', w: [3, 60], j: [3, 60, 400] },
-            { n: '중급', d: '쉽게 공짜로 주지 않아요', sk: 3, ms: 200, j: [4, 26, 500] }, { n: '상급', d: '전술을 놓치지 않아요', sk: 8, ms: 350, j: [6, 10, 700] }, { n: '고수', d: '동호회 강자 수준', sk: 13, ms: 600, j: [40, 0, 700] },
-            { n: '마스터', d: '웬만해선 이기기 힘들어요', sk: 17, ms: 1000, j: [40, 0, 1500] }, { n: '최강', d: '사람이 이길 수 없는 엔진 전력', sk: 20, ms: 1800, j: [40, 0, 3000] },
+            { n: '새싹', d: '규칙만 겨우 알아요. 기물을 자주 흘려요', h: { d: 1, f: 0.05, k: 0.25, s: 170 } },
+            { n: '초보', d: '잡을 수 있으면 일단 잡고 봐요', h: { d: 2, f: 0.25, k: 0.4, s: 110 } },
+            { n: '입문', d: '기본은 알지만 한눈을 자주 팔아요', h: { d: 2, f: 0.5, k: 0.55, s: 75 } },
+            { n: '중급', d: '쉬운 건 지키지만 가끔 크게 실수해요', h: { d: 2, f: 0.72, k: 0.65, s: 50 } },
+            { n: '상급', d: '실수가 적고 간단한 전술을 써요', h: { d: 3, f: 0.88, k: 0.75, s: 32 } },
+            { n: '고수', d: '거의 안 흘려요. 집중해야 이겨요', h: { d: 4, f: 0.96, k: 0.85, s: 18 } },
+            { n: '마스터', d: '웬만해선 이기기 힘들어요', sk: 6, dp: 8, ms: 400, j: 500 },
+            { n: '최강', d: '사람이 이길 수 없는 엔진 전력', sk: 20, ms: 1800, j: 3000 },
         ];
         CHESS_REASON_TEXT.gm = '관리자 스킬로 승부가 끝났어요';
         const CHESS_AI = { lv: 3, col: 'r' };
@@ -24367,14 +24372,26 @@
             document.getElementById('chess-draw-btn').classList.toggle('hidden', !!c.ai); document.getElementById('chess-undo-btn').classList.toggle('hidden', !c.ai); document.getElementById('chess-ai-again').classList.toggle('hidden', !c.ai); document.getElementById('chess-rank-btn').classList.toggle('hidden', !!c.ai);
             chessRenderAll(); setTimeout(() => { if (chess === c && c.phase === 'game') { chessNeedEval(c.state); chessAiGo(); } }, Math.max(0, startAt - Date.now()) + 30);
         };
+        const chessGauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.283185 * Math.random());
+        function chessHumanPick(lines, h) {
+            const focus = Math.random() < h.f; let bv = -1e9, pick = null;
+            lines.forEach(l => {
+                const deep = l.mate != null ? (l.mate > 0 ? 2600 - l.mate * 20 : -2600 - l.mate * 20) : Math.max(-2400, Math.min(2400, l.cp)), v = (focus || Math.random() < h.k ? deep : l.st) + chessGauss() * h.s;
+                if (v > bv) { bv = v; pick = l.pv[0]; }
+            });
+            return pick;
+        }
+        async function chessAiPick(eng, fen, L, sfOk) {
+            if (L.h) { const r = await eng.go({ fen, ms: 900, depth: L.h.d, all: true, weak: true }); return chessHumanPick(r.lines, L.h); }
+            const r = await eng.go(sfOk && eng.sf && ceSafe(fen) ? { fen, ms: L.ms, skill: L.sk, depth: L.dp } : { fen, ms: L.j, depth: L.dp ? 6 : 40, weak: true });
+            return r.best || (r.lines[0] && r.lines[0].pv[0]);
+        }
         async function chessAiGo() {
             const c = chess; if (!c || !c.ai || c.phase !== 'game' || c.state.turn === c.myColor) return;
-            const tok = ++c.tok, L = CHESS_LV[c.ai.lv], fen = chessToFen(c.state), t0 = Date.now(), sfOk = await Promise.race([c.eng.ready, new Promise(r => setTimeout(() => r(!!c.eng.sf), 2500))]);
-            if (chess !== c || c.tok !== tok) return; const useSf = L.sk != null && sfOk && c.eng.sf && ceSafe(fen);
-            const o = useSf ? { fen, ms: L.ms, skill: L.sk } : { fen, ms: L.j[2], depth: L.j[0], multi: L.j[1] ? 6 : 1, weak: true }, r = await c.eng.go(o);
+            const tok = ++c.tok, L = CHESS_LV[c.ai.lv], fen = chessToFen(c.state), t0 = Date.now(), sfOk = L.h ? false : await Promise.race([c.eng.ready, new Promise(r => setTimeout(() => r(!!c.eng.sf), 2500))]);
+            if (chess !== c || c.tok !== tok) return; const pick = await chessAiPick(c.eng, fen, L, sfOk);
             const wait = Math.max(0, 480 + Math.random() * 350 - (Date.now() - t0)); await new Promise(z => setTimeout(z, wait));
             if (chess !== c || c.tok !== tok || c.phase !== 'game' || c.state.turn === c.myColor) return;
-            let pick = r.best; if (!pick || !useSf) { let bv = -1e9; r.lines.forEach(l => { const v = (l.mate != null ? (l.mate > 0 ? 9000 - l.mate : -9000 - l.mate) : l.cp) + Math.random() * L.j[1]; if (v > bv) { bv = v; pick = l.pv[0]; } }); }
             const m = c.legal.find(x => chessUci(x) === pick) || c.legal[Math.floor(Math.random() * c.legal.length)]; if (m) chessPlayMove(m, true);
         }
         function chessUndoAi() { const c = chess; if (!c || !c.ai || c.phase !== 'game') return; if (!gmChessBack()) showToast('무를 수가 없어요.', 'info'); }
